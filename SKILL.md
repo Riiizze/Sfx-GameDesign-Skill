@@ -9,6 +9,7 @@ Mulai dari apa yang perlu dikenali pemain: **apa yang terjadi, kapan, dan dari m
 
 ## Buka referensi sesuai pekerjaan
 
+- **Prioritas cue proyek baru & sumber aset legal:** [prioritas SFX, pustaka CC0/royalty-free, generator, dan referensi studi](references/priority-sfx-sources.md). Utamakan bunyi yang menyatakan hasil gameplay sah sebelum dekorasi; catat lisensi tiap sumber dan jangan mengambil audio dari video referensi.
 - **Bedah referensi atau kritik:** [analisis referensi](references/reference-analysis.md). Pisahkan yang terukur dari perkiraan. Untuk screenshot, jangan menyatakan marker, timing, atau bunyi telah diamati. Bandingkan revisi A/B dengan satu perubahan dominan pada volume setara.
 - **Desain cue dan variasi:** [resep combat, interaksi, foley, dan ruang](references/combat-sound-recipes.md) dan [Forge Lab](references/forge-lab.md). Bedakan hit, crit, block, dan miss lewat bentuk/material, bukan gain saja. Uji hasil dalam teks/marker, waveform, dan pendengaran, sesuai media yang tersedia.
 - **SFX dari VFX atau animasi:** [timeline dan cue contract](references/vfx-timeline.md) serta [kontrak umum sinkronisasi](references/gameplay-audio-sync.md). Animasi memicu gesture atau foley; hanya hasil gameplay yang sah memicu outcome. Pastikan punya identitas cast, hit, dan target yang stabil jika lebih dari satu per event. Jangan menggeser damage agar cocok dengan audio.

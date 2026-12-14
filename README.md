@@ -3,6 +3,7 @@
 Skill lintas engine untuk merancang, membuat, dan menguji efek suara game: combat, sinkronisasi VFX, UI, foley, ambience, dan spatial mix.
 
 - [SKILL.md](SKILL.md): panduan utama dan referensi.
+- [Prioritas SFX & sumber aset legal](references/priority-sfx-sources.md): hierarki cue game umum (Tier 1–3), perbandingan lisensi pustaka gratis/CC0, generator prosedural, dan referensi studi.
 - [Audition Lab](Game-SFX-Audition-Lab.html): unduh lalu buka secara lokal untuk A/B, mono, dan uji buta.
 - [Contoh dan verifikasi](references/verification.md): berisi batas pengujian dan langkah untuk mengulang tes.
 - [WAV asli hasil sintesis dan cue sheet](assets/golden/): 19 jenis cue, tiga varian per jenis.

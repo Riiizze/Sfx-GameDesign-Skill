@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "project": "Cross-genre game audio examples",
+  "cues": [
+    {
+      "id": "bite_swing",
+      "phase": "gesture",
+      "trigger": "animation_marker",
+      "marker": "Swing",
+      "timing": "proposed",
+      "emitter": "source",
+      "priority": "secondary",
+      "variants": []
+    },
+    {
+      "id": "bite_hit",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "outcome": "hit",
+      "timing": "event",
+      "emitter": "target",
+      "priority": "core",
+      "dedupe": "castId+hitIndex",
+      "variants": []
+    },
+    {
+      "id": "stomp_block",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "outcome": "block",
+      "timing": "event",
+      "emitter": "target",
+      "priority": "core",
+      "dedupe": "castId+hitIndex",
+      "variants": []
+    },
+    {
+      "id": "ui_unlock",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "timing": "event",
+      "emitter": "ui",
+      "priority": "core",
+      "variants": []
+    },
+    {
+      "id": "gravel_landing",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "timing": "event",
+      "emitter": "ground",
+      "priority": "secondary",
+      "variants": []
+    }
+  ]
+}

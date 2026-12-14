@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "project": "Pulse duel • prototype timing",
+  "timelineVersion": 1,
+  "contactGuideMs": 500,
+  "cues": [
+    {
+      "trigger": "animation_marker",
+      "timing": "proposed",
+      "priority": "secondary",
+      "emitter": "source",
+      "id": "draw",
+      "beat": "wind-up",
+      "phase": "gesture",
+      "marker": "Draw",
+      "atMs": 80,
+      "variants": []
+    },
+    {
+      "trigger": "animation_marker",
+      "timing": "proposed",
+      "priority": "secondary",
+      "emitter": "source",
+      "id": "charge",
+      "beat": "sustain",
+      "phase": "gesture",
+      "marker": "Hold",
+      "atMs": 150,
+      "stopAt": "Cast",
+      "variants": []
+    },
+    {
+      "trigger": "animation_marker",
+      "timing": "proposed",
+      "priority": "secondary",
+      "emitter": "source",
+      "id": "whoosh",
+      "beat": "release",
+      "phase": "gesture",
+      "marker": "Cast",
+      "atMs": 300,
+      "variants": []
+    },
+    {
+      "trigger": "confirmed_result",
+      "timing": "event",
+      "priority": "core",
+      "emitter": "target",
+      "id": "hit",
+      "beat": "contact",
+      "phase": "outcome",
+      "outcome": "hit",
+      "dedupe": "castId+hitIndex",
+      "variants": []
+    },
+    {
+      "trigger": "confirmed_result",
+      "timing": "event",
+      "priority": "core",
+      "emitter": "target",
+      "id": "crit",
+      "beat": "contact",
+      "phase": "outcome",
+      "outcome": "crit",
+      "dedupe": "castId+hitIndex",
+      "variants": []
+    },
+    {
+      "trigger": "confirmed_result",
+      "timing": "event",
+      "priority": "core",
+      "emitter": "target",
+      "id": "block",
+      "beat": "contact",
+      "phase": "outcome",
+      "outcome": "block",
+      "dedupe": "castId+hitIndex",
+      "variants": []
+    },
+    {
+      "trigger": "confirmed_result",
+      "timing": "event",
+      "priority": "core",
+      "emitter": "source",
+      "id": "miss",
+      "beat": "contact",
+      "phase": "outcome",
+      "outcome": "miss",
+      "dedupe": "castId+hitIndex",
+      "variants": []
+    },
+    {
+      "trigger": "confirmed_result",
+      "timing": "event",
+      "priority": "core",
+      "emitter": "target",
+      "id": "ko",
+      "beat": "contact",
+      "phase": "outcome",
+      "outcome": "ko",
+      "dedupe": "castId+hitIndex",
+      "variants": []
+    },
+    {
+      "trigger": "animation_marker",
+      "timing": "proposed",
+      "priority": "decorative",
+      "emitter": "source",
+      "id": "air_tail",
+      "beat": "decay",
+      "phase": "residue",
+      "marker": "Recover",
+      "atMs": 610,
+      "variants": []
+    }
+  ]
+}

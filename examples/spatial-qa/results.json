@@ -1,0 +1,434 @@
+{
+  "mode": "offline PCM measurements + simulated routing (no device run)",
+  "host": {
+    "os": "linux",
+    "cpuArchitecture": "x64",
+    "node": "v24.24.0"
+  },
+  "settings": {
+    "sampleRate": 48000,
+    "bits": 16,
+    "voiceBudget": 6,
+    "identityWindowMs": 1500,
+    "frameRateTarget": 60,
+    "energyMarginTargetDb": 3,
+    "rawDbWindowMs": 100,
+    "smallSpeakerProxyHz": [
+      240,
+      4800
+    ],
+    "width": 0.85
+  },
+  "limits": [
+    "Not measured: device or network latency, runtime CPU/memory, crackles on codec loop, human recognition, headphone/mobile listening.",
+    "Voice budget excludes the continuously rendered ambient bed. 12-raw intentionally bypasses it for comparison.",
+    "Peak is sample peak, not intersample true peak. Relative RMS is not intelligibility. Voice cleanup is logical, not engine memory."
+  ],
+  "load": [
+    {
+      "emitters": 1,
+      "cycles": 100,
+      "admitted": 100,
+      "core": 100,
+      "duplicateSuppressed": 100,
+      "stolen": 0,
+      "suppressed": 0,
+      "peakVoices": 1,
+      "peakKeys": 3,
+      "finalSelection": [
+        "99:0"
+      ],
+      "afterDrain": {
+        "voices": 0,
+        "keys": 0
+      }
+    },
+    {
+      "emitters": 4,
+      "cycles": 100,
+      "admitted": 400,
+      "core": 100,
+      "duplicateSuppressed": 400,
+      "stolen": 0,
+      "suppressed": 0,
+      "peakVoices": 4,
+      "peakKeys": 12,
+      "finalSelection": [
+        "99:0",
+        "99:3",
+        "99:1",
+        "99:2"
+      ],
+      "afterDrain": {
+        "voices": 0,
+        "keys": 0
+      }
+    },
+    {
+      "emitters": 12,
+      "cycles": 100,
+      "admitted": 1200,
+      "core": 100,
+      "duplicateSuppressed": 1200,
+      "stolen": 600,
+      "suppressed": 0,
+      "peakVoices": 6,
+      "peakKeys": 36,
+      "finalSelection": [
+        "99:0",
+        "99:3",
+        "99:6",
+        "99:9",
+        "99:1",
+        "99:2"
+      ],
+      "afterDrain": {
+        "voices": 0,
+        "keys": 0
+      }
+    }
+  ],
+  "seams": {
+    "zoneA": {
+      "maxInside": 0.0012996,
+      "wrap": 0.0011059,
+      "pass": true
+    },
+    "zoneB": {
+      "maxInside": 0.0015465,
+      "wrap": 0.0013161,
+      "pass": true
+    },
+    "negativeControl": {
+      "maxInside": 0.0013023,
+      "wrap": 0.1288914,
+      "pass": false
+    },
+    "transitionMin25msRmsDbfs": -38.682,
+    "transitionMaxStep": 0.0015465
+  },
+  "routing": {
+    "distanceGain": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        0.913
+      ],
+      [
+        6,
+        0.568
+      ],
+      [
+        9,
+        0.183
+      ],
+      [
+        11,
+        0.023
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "fallback": [
+      {
+        "asset": "failed",
+        "result": {
+          "state": "unavailable",
+          "note": {
+            "label": "Confirmed",
+            "direction": "ui"
+          }
+        },
+        "late": "duplicate"
+      },
+      {
+        "asset": "timeout",
+        "result": {
+          "state": "backup",
+          "note": {
+            "label": "Confirmed",
+            "direction": "ui"
+          },
+          "displacedNote": null
+        },
+        "late": "duplicate"
+      },
+      {
+        "asset": "missing",
+        "result": {
+          "state": "unavailable",
+          "note": {
+            "label": "Confirmed",
+            "direction": "ui"
+          }
+        },
+        "late": "duplicate"
+      },
+      {
+        "asset": "pending",
+        "result": {
+          "state": "backup",
+          "note": {
+            "label": "Confirmed",
+            "direction": "ui"
+          },
+          "displacedNote": null
+        },
+        "late": "duplicate"
+      }
+    ],
+    "muted": {
+      "state": "inaudible",
+      "note": {
+        "label": "Confirmed",
+        "direction": "ui"
+      }
+    },
+    "directional": {
+      "state": "inaudible",
+      "note": {
+        "label": "Door opened",
+        "direction": "left"
+      }
+    },
+    "overflow": {
+      "state": "budget",
+      "note": {
+        "label": "Confirmed",
+        "direction": "ui"
+      }
+    }
+  },
+  "probe": {
+    "sha256": "47ef1a589aefd1e0dde01eed4a553e8adab848930abd807efb933653c91551e9",
+    "durationMs": 4900,
+    "peakDbfs": -6.885,
+    "channels": 2,
+    "testTiming": {
+      "metric": "first crossing of -20 dB relative to local abs peak of decoded, isolated mono cue",
+      "samples": 4,
+      "p50AbsMs": 0.854,
+      "p95AbsMs": 0.854,
+      "worstAbsMs": 0.854,
+      "lateNegativeControl": {
+        "markerMs": 50,
+        "onsetFrame": 4361,
+        "offsetMs": 40.854
+      }
+    },
+    "scenes": [
+      {
+        "markerMs": 1500,
+        "emitters": 1,
+        "played": 1,
+        "managed": true,
+        "onsetFrame": 72041,
+        "offsetMs": 0.854,
+        "monoDb": 15.352,
+        "bandProxyDb": 20.613,
+        "peakDbfs": -13.78
+      },
+      {
+        "markerMs": 2400,
+        "emitters": 4,
+        "played": 4,
+        "managed": true,
+        "onsetFrame": 115241,
+        "offsetMs": 0.854,
+        "monoDb": 8.497,
+        "bandProxyDb": 10.264,
+        "peakDbfs": -13.483
+      },
+      {
+        "markerMs": 3300,
+        "emitters": 12,
+        "played": 12,
+        "managed": false,
+        "onsetFrame": 158441,
+        "offsetMs": 0.854,
+        "monoDb": -1.053,
+        "bandProxyDb": -0.309,
+        "peakDbfs": -6.885
+      },
+      {
+        "markerMs": 4300,
+        "emitters": 12,
+        "played": 6,
+        "managed": true,
+        "onsetFrame": 206441,
+        "offsetMs": 0.854,
+        "monoDb": 6.845,
+        "bandProxyDb": 8.379,
+        "peakDbfs": -13.119
+      }
+    ],
+    "independentBuses": [
+      {
+        "bus": "ui",
+        "tests": [
+          {
+            "slider": 0,
+            "gain": 0,
+            "maxError": "0.00e+0"
+          },
+          {
+            "slider": 0.25,
+            "gain": 0.0625,
+            "maxError": "5.55e-17"
+          },
+          {
+            "slider": 0.5,
+            "gain": 0.25,
+            "maxError": "5.55e-17"
+          },
+          {
+            "slider": 0.75,
+            "gain": 0.5625,
+            "maxError": "5.55e-17"
+          },
+          {
+            "slider": 1,
+            "gain": 1,
+            "maxError": "5.55e-17"
+          }
+        ]
+      },
+      {
+        "bus": "world",
+        "tests": [
+          {
+            "slider": 0,
+            "gain": 0,
+            "maxError": "0.00e+0"
+          },
+          {
+            "slider": 0.25,
+            "gain": 0.0625,
+            "maxError": "5.55e-17"
+          },
+          {
+            "slider": 0.5,
+            "gain": 0.25,
+            "maxError": "5.55e-17"
+          },
+          {
+            "slider": 0.75,
+            "gain": 0.5625,
+            "maxError": "5.55e-17"
+          },
+          {
+            "slider": 1,
+            "gain": 1,
+            "maxError": "5.55e-17"
+          }
+        ]
+      },
+      {
+        "bus": "ambience",
+        "tests": [
+          {
+            "slider": 0,
+            "gain": 0,
+            "maxError": "0.00e+0"
+          },
+          {
+            "slider": 0.25,
+            "gain": 0.0625,
+            "maxError": "0.00e+0"
+          },
+          {
+            "slider": 0.5,
+            "gain": 0.25,
+            "maxError": "0.00e+0"
+          },
+          {
+            "slider": 0.75,
+            "gain": 0.5625,
+            "maxError": "0.00e+0"
+          },
+          {
+            "slider": 1,
+            "gain": 1,
+            "maxError": "0.00e+0"
+          }
+        ]
+      }
+    ]
+  },
+  "passed": 60,
+  "checks": [
+    "trace early vs late",
+    "trace over one frame",
+    "network separate",
+    "trace duplicate, missing, false positive",
+    "2D bypass distance and pan",
+    "3D monotonic + cutoff",
+    "mirror pan",
+    "mono center",
+    "failed:fallback once",
+    "timeout:fallback once",
+    "missing:fallback once",
+    "pending:fallback once",
+    "no decoration fallback",
+    "muted backup silent, information retained",
+    "direction without sound",
+    "inaudible discarded",
+    "failure paths cleaned",
+    "all core overflow not silent loss",
+    "decoration cannot displace core",
+    "distinct target and multi-hit",
+    "1:voice budget",
+    "1:core play once per epoch",
+    "1:all nonselected counted",
+    "1:drained",
+    "1:bounded event window",
+    "4:voice budget",
+    "4:core play once per epoch",
+    "4:all nonselected counted",
+    "4:drained",
+    "4:bounded event window",
+    "12:voice budget",
+    "12:core play once per epoch",
+    "12:all nonselected counted",
+    "12:drained",
+    "12:bounded event window",
+    "two periodic beds seamless probe",
+    "detect injected loop discontinuity",
+    "zone transition not silent or discontinuous",
+    "position -1",
+    "position 0",
+    "position 1",
+    "timing 1500",
+    "peak 1500",
+    "energy margin 1500",
+    "timing 2400",
+    "peak 2400",
+    "energy margin 2400",
+    "timing 3300",
+    "peak 3300",
+    "timing 4300",
+    "peak 4300",
+    "energy margin 4300",
+    "managed 12 improves foreground ratio",
+    "detect late negative control",
+    "no sample clip in decoded probe",
+    "independent mute and slider ui",
+    "independent mute and slider world",
+    "independent mute and slider ambience",
+    "master mute",
+    "slider clamp"
+  ]
+}

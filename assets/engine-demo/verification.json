@@ -1,0 +1,113 @@
+{
+  "scope": "Headless engine audio mixes; no physical device, listening, or latency claim",
+  "inputEvents": 8,
+  "sha256": {
+    "wav/whoosh_01.wav": "954c7b89584e7a3aa52cc185f49b738d35da5131918bf5c5628fb458b8f10a6e",
+    "wav/hit_01.wav": "65f4361f452b8c336049682a37cc7b485946fb859926879a11fccf79fff59a4d",
+    "wav/block_01.wav": "6dd80eaf61f419a86f4ac8238bc5629b5ea2e95e4a9f1484b12d9e6dedb52b63",
+    "wav/ui_confirm_01.wav": "897992a3ef468e5fc45875e1b3c9d1be4b0762ab2618bf54c68f926f63759be6",
+    "cues.json": "d6164c30a0ba61d78b408c1fad77899e60414fa11ed6323bd7365d6f781865f6",
+    "demo.gd": "9ab4d5cf4b6ff8fe949478a4224d25bdb7e79101a4d1decd8fabdc2026f20df4",
+    "panda_demo.py": "5e0926292a630e336fa4123b88b0b28f8b14065cf6e7a58dc1119aa12cf27c78",
+    "project.godot": "943ebf19bd3a01f640e6701a726535102d77d6d14dbc8d26bf880df9fb50aaab",
+    "main.tscn": "21518e929b92daffab7b69ce758cfa13aab1b898a5d4eaf184d46eda96d1a0cf"
+  },
+  "godot": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "accepted": [
+      "whoosh",
+      "hit",
+      "block",
+      "hit",
+      "ui_confirm"
+    ],
+    "capturedFrames": 167936,
+    "samplePeakDbfs": -13.12,
+    "checks": [
+      {
+        "cue": "whoosh",
+        "expectedAtMs": 180,
+        "side": "L",
+        "balance": -0.424,
+        "envelopeSimilarity": 0.998
+      },
+      {
+        "cue": "hit",
+        "expectedAtMs": 750,
+        "side": "R",
+        "balance": 0.424,
+        "envelopeSimilarity": 0.999
+      },
+      {
+        "cue": "block",
+        "expectedAtMs": 1350,
+        "side": "R",
+        "balance": 0.424,
+        "envelopeSimilarity": 0.998
+      },
+      {
+        "cue": "hit",
+        "expectedAtMs": 2000,
+        "side": "R",
+        "balance": 0.424,
+        "envelopeSimilarity": 0.998
+      },
+      {
+        "cue": "ui_confirm",
+        "expectedAtMs": 2630,
+        "side": "center",
+        "balance": 0.0,
+        "envelopeSimilarity": 0.999
+      }
+    ]
+  },
+  "panda3d": {
+    "version": "1.10.16",
+    "accepted": [
+      "whoosh",
+      "hit",
+      "block",
+      "hit",
+      "ui_confirm"
+    ],
+    "capturedFrames": 167936,
+    "samplePeakDbfs": -10.71,
+    "checks": [
+      {
+        "cue": "whoosh",
+        "expectedAtMs": 180,
+        "side": "L",
+        "balance": -0.989,
+        "envelopeSimilarity": 0.998
+      },
+      {
+        "cue": "hit",
+        "expectedAtMs": 750,
+        "side": "R",
+        "balance": 0.989,
+        "envelopeSimilarity": 0.999
+      },
+      {
+        "cue": "block",
+        "expectedAtMs": 1350,
+        "side": "R",
+        "balance": 0.989,
+        "envelopeSimilarity": 0.999
+      },
+      {
+        "cue": "hit",
+        "expectedAtMs": 2000,
+        "side": "R",
+        "balance": 0.989,
+        "envelopeSimilarity": 0.997
+      },
+      {
+        "cue": "ui_confirm",
+        "expectedAtMs": 2630,
+        "side": "center",
+        "balance": -0.0,
+        "envelopeSimilarity": 0.99
+      }
+    ]
+  }
+}

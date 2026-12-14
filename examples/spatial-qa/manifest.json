@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "project": "Offline Spatial QA",
+  "cues": [
+    {
+      "id": "spatial_probe",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "emitter": "ui",
+      "priority": "secondary",
+      "timing": "event",
+      "variants": [
+        {
+          "file": "spatial-probe.wav",
+          "rights": "Original procedural synthesis by spatial-qa.mjs: oscillators, envelopes and mixing only; no third-party recordings. Stereo diagnostic, not a gameplay one-shot."
+        }
+      ]
+    }
+  ]
+}

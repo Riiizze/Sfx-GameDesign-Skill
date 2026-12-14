@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game SFX Design · Audition Lab</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui;background:#101722;color:#edf2fb}body{margin:0}main{max-width:63rem;margin:auto;padding:2rem 1.1rem 3rem}
+.kicker{color:#64ded2;font:700 .8rem/1.4 system-ui;text-transform:uppercase;letter-spacing:.14em}h1{font-size:clamp(2.1rem,7vw,4rem);margin:.2rem 0;line-height:1.05}h2{font-size:1.3rem;margin:.2rem 0 1rem}.intro{color:#b7c7d9;max-width:65ch}
+section{background:#182434;border:1px solid #35465d;border-radius:16px;margin:1rem 0;padding:1.15rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}label{display:block}.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.sub{color:#b7c7d9;font-size:.91rem}
+select,button{font:inherit;color:#eef7ff;background:#22344a;border:1px solid #526983;border-radius:9px;min-height:44px;padding:.4rem .7rem}
+button{cursor:pointer}button.primary{background:#1f6e68;border-color:#64ded2}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffcf72;outline-offset:3px}select{width:100%;margin:.35rem 0 .55rem}
+canvas{width:100%;height:96px;background:#111a27;border-radius:10px;margin-top:1rem}output{color:#8bf0d8;font-weight:700}.inline{display:flex;gap:.5rem;align-items:center;min-height:42px}.large{font-weight:700}input[type=checkbox]{width:18px;height:18px}
+@media(max-width:570px){.grid{grid-template-columns:1fr}section{padding:.9rem}main{padding-top:1.4rem}}
+</style>
+</head>
+<body><main>
+<p class="kicker">Game SFX Design / QA offline</p>
+<h1>Audition Lab</h1>
+<p class="intro">Dengarkan cue satu per satu. Bandingkan varian dalam mono, lalu sembunyikan jawabannya dan uji apakah hasil serangan masih bisa dikenali.</p>
+<section aria-labelledby="compare"><h2 id="compare">Bandingkan A dan B</h2>
+<div class="grid"><div><label for="selectA">Versi A</label><select id="selectA"></select><button type="button" id="playA" class="primary">Dengar A</button></div>
+<div><label for="selectB">Versi B</label><select id="selectB"></select><button type="button" id="playB" class="primary">Dengar B</button></div></div>
+<canvas id="wave" width="780" height="100" aria-label="Visual gelombang file yang terakhir diputar"></canvas>
+<div class="row"><label class="inline"><input id="mono" type="checkbox" checked> Mono</label>
+<label class="inline"><input id="match" type="checkbox" checked> Samakan RMS aktif</label>
+<button type="button" id="stop">Stop</button></div>
+<p class="sub">Penyamaan RMS hanya pendekatan level, bukan pengukuran loudness perseptual. Mulai dengan volume perangkat rendah.</p>
+<output id="playState" aria-live="polite">Belum diputar.</output>
+</section>
+<section aria-labelledby="blind"><h2 id="blind">Uji buta: 10 ronde</h2>
+<p class="sub">Pilih hit, crit, block, atau miss setelah mendengar suara. Acak sampel, tidak ada label saat diputar. Target latihan: minimal 8 benar. Hasil ini milik pendengar, bukan bukti universal.</p>
+<div class="row"><button type="button" id="startQuiz" class="primary">Mulai 10 ronde</button><button type="button" id="hearQuiz" disabled>Dengar sampel</button></div>
+<p id="quizProgress" class="large" aria-live="polite">Belum dimulai.</p>
+<div class="row" id="answers"></div>
+<p id="breakdown" class="sub"></p>
+</section>
+<script id="library" type="application/json">@@CUES_JSON@@</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const cues = JSON.parse(byId('library').textContent);
+let context=null, run=null, playNonce=0;
+const cache=new Map();
+const ids=['hit','crit','block','miss'];
+const buckets=Object.fromEntries(ids.map(id=>[id,cues.map((item,i)=>[item,i]).filter(([item])=>item.id===id).map(([,i])=>i)]));
+const $A=byId('selectA'),$B=byId('selectB'), $wave=byId('wave'), $status=byId('playState');
+const paint=$wave.getContext('2d');
+for(const sel of [$A,$B]) for(const [i,x] of cues.entries()){
+  const option=document.createElement('option'); option.value=String(i); option.textContent=x.id.replaceAll('_',' ')+ ' · '+x.variant; sel.append(option);
+}
+$B.selectedIndex=Math.min(1,cues.length-1);
+function halt(){
+  playNonce++;
+  if(run){ try{run.stop()}catch{} run=null; }
+}
+async function decoded(index){
+  if(!context) context=new (window.AudioContext || window.webkitAudioContext)();
+  await context.resume();
+  let promise=cache.get(index);
+  if(!promise){
+    const data=Uint8Array.from(atob(cues[index].wav), ch=>ch.charCodeAt(0));
+    promise=context.decodeAudioData(data.buffer);
+    cache.set(index,promise);
+  }
+  return promise;
+}
+function prepare(buf){
+  if(!byId('mono').checked || buf.numberOfChannels===1) return buf;
+  const mix=context.createBuffer(1,buf.length,buf.sampleRate);
+  const target=mix.getChannelData(0);
+  for(let c=0;c<buf.numberOfChannels;c++){
+    const pcm=buf.getChannelData(c);
+    for(let i=0;i<pcm.length;i++) target[i]+=pcm[i]/buf.numberOfChannels;
+  }
+  return mix;
+}
+function draw(buf){
+  const data=buf.getChannelData(0), w=$wave.width,h=$wave.height;
+  paint.clearRect(0,0,w,h);paint.strokeStyle='#384d65';paint.beginPath();paint.moveTo(0,h/2);paint.lineTo(w,h/2);paint.stroke();
+  paint.strokeStyle='#64ded2';paint.beginPath();
+  for(let x=0;x<w;x++){
+    let lo=0,hi=0;for(let i=Math.floor(x*data.length/w);i<Math.floor((x+1)*data.length/w);i++){lo=Math.min(lo,data[i]);hi=Math.max(hi,data[i]);}
+    paint.moveTo(x,h*(.5-hi*.46));paint.lineTo(x,h*(.5-lo*.46)+.5);
+  }
+  paint.stroke();
+}
+function playbackGain(buffer){
+  if(!byId('match').checked) return .7;
+  let sq=0, active=0, peak=0;
+  for(let c=0;c<buffer.numberOfChannels;c++){
+    const a=buffer.getChannelData(c);for(const x of a){
+      const v=Math.abs(x);peak=Math.max(v,peak);if(v>.01){sq+=x*x;active++;}
+    }
+  }
+  const rms=active?Math.sqrt(sq/active):.15;
+  return Math.min(.22/Math.max(rms,.001),.67/Math.max(peak,.001),3)*.55;
+}
+async function play(index,blind=false){
+  halt();const nonce=playNonce;
+  try{
+    const buf=prepare(await decoded(index));
+    if(nonce!==playNonce) return false;
+    const src=context.createBufferSource(), gain=context.createGain();src.buffer=buf;gain.gain.value=playbackGain(buf);
+    src.connect(gain);gain.connect(context.destination);run=src;
+    src.onended=()=>{if(run===src) run=null;src.disconnect();gain.disconnect()};
+    if(!blind){draw(buf);$status.textContent='Diputar: '+cues[index].id.replaceAll('_',' ')+' · '+cues[index].variant}
+    else {paint.clearRect(0,0,$wave.width,$wave.height);$status.textContent='Mode uji buta aktif.';}
+    src.start();return true;
+  } catch(e){$status.textContent='Gagal memutar audio: '+e.message;return false;}
+}
+byId('playA').onclick=()=>play(Number($A.value));byId('playB').onclick=()=>play(Number($B.value));
+byId('stop').onclick=()=>{halt();$status.textContent='Berhenti.'};
+let rounds=[], at=0, correct=0, heard=false, answers=[], quizSerial=0;
+const start=byId('startQuiz'), hear=byId('hearQuiz'),progress=byId('quizProgress');
+const buttons=ids.map(id=>{
+  const b=document.createElement('button'); b.textContent=id.toUpperCase(); b.type='button'; b.disabled=true;
+  b.onclick=()=>pick(id);byId('answers').append(b);return b;
+});
+const hasQuiz=ids.every(id=>buckets[id].length);
+if(!hasQuiz){start.disabled=true;progress.textContent='Paket tidak memuat empat kategori uji.'}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+function choice(xs){return xs[Math.floor(Math.random()*xs.length)]}
+start.onclick=()=>{
+  if(!hasQuiz)return;
+  rounds=shuffle([...ids,...ids, ...shuffle([...ids]).slice(0,2)]).map(id=>({id,index:choice(buckets[id])}));
+  halt();quizSerial++;answers=[];at=0;correct=0;heard=false;hear.disabled=false;buttons.forEach(b=>b.disabled=true);
+  byId('breakdown').textContent='';progress.textContent='Ronde 1 / 10. Dengarkan sampelnya.';
+};
+hear.onclick=async()=>{
+  if(at>=rounds.length) return;
+  const serial=quizSerial, index=at;
+  hear.disabled=true;
+  heard=await play(rounds[index].index,true);
+  if(quizSerial!==serial || at!==index) return;
+  hear.disabled=false;buttons.forEach(b=>b.disabled=!heard);
+};
+function pick(id){
+  if(!heard||at>=rounds.length)return;
+  heard=false;buttons.forEach(b=>b.disabled=true);
+  answers.push({expected:rounds[at].id, chosen:id});
+  if(id===rounds[at].id)correct++;
+  at++;
+  if(at===rounds.length){
+    hear.disabled=true;progress.textContent='Hasil: '+correct+' / '+rounds.length+' benar.';
+    const pairs=answers.filter(x=>x.expected!==x.chosen).map(x=>x.expected+' dibaca '+x.chosen);
+    byId('breakdown').textContent=pairs.length?'Cue yang tertukar: '+pairs.join(' · '):'Tidak ada cue yang tertukar.';return;
+  }
+  progress.textContent='Ronde '+(at+1)+' / 10. Dengarkan sampelnya.';
+}
+</script></main></body></html>

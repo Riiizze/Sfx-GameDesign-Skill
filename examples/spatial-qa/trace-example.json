@@ -1,0 +1,20 @@
+{
+  "mode": "offline",
+  "device": "Fixture PCM offline, bukan perangkat fisik",
+  "settings": "48 kHz; konfirmasi dua nada; 1, 4, 12 mentah, 12 terkelola",
+  "method": "10% puncak stem mono terisolasi setelah encode/decode, 41 sampel setelah setiap marker",
+  "clock": "sample frame / 48, dalam milidetik",
+  "hz": 60,
+  "events": [
+    {"id": "solo", "markerMs": 1500},
+    {"id": "medium", "markerMs": 2400},
+    {"id": "raw", "markerMs": 3300},
+    {"id": "managed", "markerMs": 4300}
+  ],
+  "observations": [
+    {"id": "solo", "onsetMs": 1500.8541666667},
+    {"id": "medium", "onsetMs": 2400.8541666667},
+    {"id": "raw", "onsetMs": 3300.8541666667},
+    {"id": "managed", "onsetMs": 4300.8541666667}
+  ]
+}

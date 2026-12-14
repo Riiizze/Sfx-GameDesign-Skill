@@ -1,0 +1,2748 @@
+{
+  "schemaVersion": 1,
+  "project": "Game SFX Design | Forge",
+  "renderer": "forge-sfx/1.6.0",
+  "seed": 1701,
+  "config": {},
+  "format": "PCM16 mono 48000 Hz",
+  "rights": {
+    "synth": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+  },
+  "cues": [
+    {
+      "id": "hit",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "hit",
+      "dedupe": "castId+hitIndex",
+      "material": "organic",
+      "design": "Hide slap / short chest / fiber",
+      "variants": [
+        {
+          "file": "wav/hit_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1790228901,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "65f4361f452b8c336049682a37cc7b485946fb859926879a11fccf79fff59a4d",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.3125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 26.25,
+              "voices": 12,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0012,
+          "timeRatio": 1.0097,
+          "color": 0.9902
+        },
+        {
+          "file": "wav/hit_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3126453898,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "ce3f7a681e61031394850d4cda65c5ad052c9b78ac21c09f76b6eecd732f1a24",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.3125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 27.5833,
+              "voices": 12,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9404,
+          "timeRatio": 1.0607,
+          "color": 0.7824
+        },
+        {
+          "file": "wav/hit_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 2555181373,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "3e1253e110135996c2d4e601b29b561f510ec1b30c7b2fbe578f0bd70fa311e0",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.2708,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.2708,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 24.375,
+              "voices": 12,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.076,
+          "timeRatio": 0.9371,
+          "color": 1.2547
+        }
+      ]
+    },
+    {
+      "id": "heavy_hit",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "hit",
+      "dedupe": "castId+hitIndex",
+      "material": "earth",
+      "design": "Crunch / broad fall / tumbling grit",
+      "variants": [
+        {
+          "file": "wav/heavy_hit_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 2487386996,
+          "durationMs": 475,
+          "peakDbfs": -4.5003,
+          "sha256": "e5c6ecdb2fc6d1ff24704d4591ba2a017ceb5a9e7e075356b18857e20ac5e7b6",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3125,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.3125,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 26.3333,
+              "voices": 24,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0004,
+          "timeRatio": 1.013,
+          "color": 0.9592
+        },
+        {
+          "file": "wav/heavy_hit_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3897855232,
+          "durationMs": 475,
+          "peakDbfs": -4.5003,
+          "sha256": "4e6ae20b3ddf122a00f122f2972c9e9677e5b8846e9114f45e5778a413b41f6b",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3333,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.3333,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 28.0208,
+              "voices": 24,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9283,
+          "timeRatio": 1.078,
+          "color": 0.793
+        },
+        {
+          "file": "wav/heavy_hit_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1091082553,
+          "durationMs": 475,
+          "peakDbfs": -4.5003,
+          "sha256": "163eacfeaf427553f2ebd1301c19b72ed8532f46261ebb2013d50cd7d35521b8",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.2708,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.2708,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 23.9792,
+              "voices": 24,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0786,
+          "timeRatio": 0.9221,
+          "color": 1.2359
+        }
+      ]
+    },
+    {
+      "id": "crit",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "crit",
+      "dedupe": "castId+hitIndex",
+      "material": "organic",
+      "design": "Split crack / dense body / bright splinters",
+      "variants": [
+        {
+          "file": "wav/crit_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 197510070,
+          "durationMs": 360,
+          "peakDbfs": -4.8005,
+          "sha256": "924cd4ab92a836af348218bc46d75b5863ebaf1b867148eb1a022346d9206530",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 5,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3125,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.3125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 26.3333,
+              "voices": 15,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 51.7917,
+              "voices": 3,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0114,
+          "timeRatio": 1.0129,
+          "color": 0.9767
+        },
+        {
+          "file": "wav/crit_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 4165431338,
+          "durationMs": 360,
+          "peakDbfs": -4.8005,
+          "sha256": "5deb0fd651201e9fe6c11bbb82480a9943779dd55815d3b87269cc3e40f846e7",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 5,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3333,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.3333,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 28.1458,
+              "voices": 15,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 56.7708,
+              "voices": 3,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9276,
+          "timeRatio": 1.0826,
+          "color": 0.7444
+        },
+        {
+          "file": "wav/crit_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1037042426,
+          "durationMs": 360,
+          "peakDbfs": -4.8005,
+          "sha256": "0797c596212c199e83e1c24be0da26915d3828e825bb278d8cfaeafca37f925f",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 5,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.2708,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.2708,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 24.3333,
+              "voices": 15,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 58.0208,
+              "voices": 3,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0915,
+          "timeRatio": 0.9357,
+          "color": 1.2293
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "block",
+      "dedupe": "castId+hitIndex",
+      "material": "mechanical",
+      "design": "Hard stop / damped plate / short brass ring",
+      "variants": [
+        {
+          "file": "wav/block_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1038139561,
+          "durationMs": 385,
+          "peakDbfs": -6.0005,
+          "sha256": "6dd80eaf61f419a86f4ac8238bc5629b5ea2e95e4a9f1484b12d9e6dedb52b63",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 1,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.4375,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 55.625,
+              "voices": 6,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0097,
+          "timeRatio": 1.0075,
+          "color": 1.004
+        },
+        {
+          "file": "wav/block_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1891538959,
+          "durationMs": 385,
+          "peakDbfs": -6.0005,
+          "sha256": "b4e5099b1f3efc0fab3bff07e8c6521a239a0c42626497061eb3bfbb780da7ac",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 1.0833,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.1667,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1.1667,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 52.3333,
+              "voices": 6,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9238,
+          "timeRatio": 1.0775,
+          "color": 0.8082
+        },
+        {
+          "file": "wav/block_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1187159480,
+          "durationMs": 385,
+          "peakDbfs": -6.0005,
+          "sha256": "5ed5615c5450927ffb43b899d99bc77d46fa9b89ada31448479baeddb1e79d0a",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.9375,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3958,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0.875,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 40.2917,
+              "voices": 6,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0845,
+          "timeRatio": 0.931,
+          "color": 1.1576
+        }
+      ]
+    },
+    {
+      "id": "miss",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "source",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "miss",
+      "dedupe": "castId+hitIndex",
+      "material": "air",
+      "design": "Air only: rise / soft crest / retreat",
+      "variants": [
+        {
+          "file": "wav/miss_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1924384815,
+          "durationMs": 330,
+          "peakDbfs": -11.0003,
+          "sha256": "226633f6ce8dc932d9b48e52f5e849ccd3f2bcdda95d8bc433b3a312db86b724",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 5.9792,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 64.8333,
+              "voices": 2,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9938,
+          "timeRatio": 0.9959,
+          "color": 1.0251
+        },
+        {
+          "file": "wav/miss_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 951999070,
+          "durationMs": 330,
+          "peakDbfs": -11.0003,
+          "sha256": "a49fc9af8917a0d27ef8436599e53b8b4232dbd740205104bf1eef7274f22e57",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 6.3958,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 69.4167,
+              "voices": 2,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9287,
+          "timeRatio": 1.0663,
+          "color": 0.7746
+        },
+        {
+          "file": "wav/miss_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 149224462,
+          "durationMs": 330,
+          "peakDbfs": -11.0003,
+          "sha256": "f5f51b6e0f6a0989226392db509d97be0c9863c46a74b812ea58ff5269d8a659",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 5.5,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 59.6458,
+              "voices": 2,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.075,
+          "timeRatio": 0.9162,
+          "color": 1.2091
+        }
+      ]
+    },
+    {
+      "id": "ko",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "ko",
+      "dedupe": "castId+hitIndex",
+      "material": "earth",
+      "design": "Collapse / downward bend / long settling debris",
+      "variants": [
+        {
+          "file": "wav/ko_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1447709311,
+          "durationMs": 880,
+          "peakDbfs": -5.0004,
+          "sha256": "51d136513a454b85f134a382a718efad37edeef6f9a493290a743ce108c9d48f",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 121.75,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 148.9375,
+              "voices": 33,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9938,
+          "timeRatio": 1.0063,
+          "color": 1.0373
+        },
+        {
+          "file": "wav/ko_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1290729270,
+          "durationMs": 880,
+          "peakDbfs": -5.0004,
+          "sha256": "511de8c29776bfc78c7ecc8e648bc2db5e8d25960109d43bdcca1009ce3a9252",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 128.9375,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 157.7083,
+              "voices": 33,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9408,
+          "timeRatio": 1.0656,
+          "color": 0.7737
+        },
+        {
+          "file": "wav/ko_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 4294799234,
+          "durationMs": 880,
+          "peakDbfs": -5.0004,
+          "sha256": "97e1536d81da53cd8685b63a821b5c6d43721cea43cd657313c9f5702d2fb316",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 112.4167,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 137.5,
+              "voices": 33,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0763,
+          "timeRatio": 0.929,
+          "color": 1.2222
+        }
+      ]
+    },
+    {
+      "id": "whoosh",
+      "phase": "gesture",
+      "trigger": "animation_marker",
+      "emitter": "source",
+      "priority": "secondary",
+      "timing": "proposed",
+      "marker": "Swing",
+      "material": "air",
+      "design": "Passing air; no outcome",
+      "variants": [
+        {
+          "file": "wav/whoosh_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 952122686,
+          "durationMs": 240,
+          "peakDbfs": -11.9999,
+          "sha256": "954c7b89584e7a3aa52cc185f49b738d35da5131918bf5c5628fb458b8f10a6e",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 6.0833,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 47.5208,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0011,
+          "timeRatio": 1.0149,
+          "color": 0.995
+        },
+        {
+          "file": "wav/whoosh_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1428153870,
+          "durationMs": 240,
+          "peakDbfs": -11.9999,
+          "sha256": "eb1a3fc17313ce0e79abe3ce625ecf0cd228b81e470212b87bcd9c9a53bf34be",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 6.3542,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 49.5625,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9345,
+          "timeRatio": 1.0582,
+          "color": 0.7839
+        },
+        {
+          "file": "wav/whoosh_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3088630099,
+          "durationMs": 240,
+          "peakDbfs": -11.9999,
+          "sha256": "0b27ef5b8777cdfc42f0463ca0a299bfd1a15d83432d48a21e69504cf963e226",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 5.6042,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 43.7292,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0868,
+          "timeRatio": 0.9338,
+          "color": 1.2543
+        }
+      ]
+    },
+    {
+      "id": "parry",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "block",
+      "dedupe": "castId+hitIndex",
+      "material": "metal",
+      "design": "Small snap / bright bent ring / flute of air",
+      "variants": [
+        {
+          "file": "wav/parry_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3871387475,
+          "durationMs": 510,
+          "peakDbfs": -6.5001,
+          "sha256": "c0f7719de11c435113bea72429701d70c02ba886866722f466c7749b256fa09e",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 1.0208,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 1.4167,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0.7917,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 6.0833,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9962,
+          "timeRatio": 1.0139,
+          "color": 1.0436
+        },
+        {
+          "file": "wav/parry_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 2598611010,
+          "durationMs": 510,
+          "peakDbfs": -6.5001,
+          "sha256": "69a9bfbdec963f59ca763c4632207afe69db221a234a478b187673de7e3ef728",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 1.0833,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.7292,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1.5833,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 6.4792,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9364,
+          "timeRatio": 1.0798,
+          "color": 0.7842
+        },
+        {
+          "file": "wav/parry_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1648477762,
+          "durationMs": 510,
+          "peakDbfs": -6.5001,
+          "sha256": "0695b61e0e7ea8f9a40fcc44069e26dc5a5a821c71b9d2cfc0740ad0aaedf830",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.9167,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 1.1458,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0.9583,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 5.5,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0886,
+          "timeRatio": 0.9181,
+          "color": 1.1675
+        }
+      ]
+    },
+    {
+      "id": "hit_ice",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "hit",
+      "dedupe": "castId+hitIndex",
+      "material": "elemental",
+      "design": "Cold contact / short chest / crystal grains",
+      "variants": [
+        {
+          "file": "wav/hit_ice_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3624665769,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "0bc5efe5465d2376f0392224ed6bbb9c158cd85d4f5e8c5bca5005c1d3498a24",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.2917,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.2917,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 25.9583,
+              "voices": 23,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 19.4167,
+              "voices": 8,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9929,
+          "timeRatio": 0.9982,
+          "color": 0.949
+        },
+        {
+          "file": "wav/hit_ice_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3861557368,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "581f3f82d0405c862e2f570e7031b4715e1ad751554d046ca7d2c83a5d4b6c26",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.3125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 27.8125,
+              "voices": 23,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 35.0833,
+              "voices": 8,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.935,
+          "timeRatio": 1.0696,
+          "color": 0.7756
+        },
+        {
+          "file": "wav/hit_ice_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 774407782,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "b54b95210411dde1761d7d1ee943609e2e4ce245e7e63ecd07783866410f70ec",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.2708,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.2708,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 23.8542,
+              "voices": 23,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 22.3958,
+              "voices": 8,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0983,
+          "timeRatio": 0.9175,
+          "color": 1.1641
+        }
+      ]
+    },
+    {
+      "id": "hit_pulse",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "hit",
+      "dedupe": "castId+hitIndex",
+      "material": "electronic",
+      "design": "Relay / short chest / falling pulse",
+      "variants": [
+        {
+          "file": "wav/hit_pulse_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3903533504,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "402391f85f409794d508395b0560b824f12892264e93738ad5c54497b81e40df",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.2917,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.2917,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 26.1458,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 32.1667,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9981,
+          "timeRatio": 1.0052,
+          "color": 0.9691
+        },
+        {
+          "file": "wav/hit_pulse_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3219038431,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "a527866e02157ec02748180951d04ed94eaa13149f4bf6350fd962cc29e0b30d",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.3333,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.3333,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 28.25,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 34.7708,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9274,
+          "timeRatio": 1.0865,
+          "color": 0.7646
+        },
+        {
+          "file": "wav/hit_pulse_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 451806364,
+          "durationMs": 275,
+          "peakDbfs": -5.5005,
+          "sha256": "b2ab659f7bb81fc08e3dedbf34a62f6ca61bd71215e6a35cd50a7004d53a7a95",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0.2917,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0.2917,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 24.4583,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 30.1042,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0908,
+          "timeRatio": 0.9406,
+          "color": 1.2352
+        }
+      ]
+    },
+    {
+      "id": "ui_focus",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "emitter": "ui",
+      "priority": "secondary",
+      "timing": "event",
+      "material": "felt",
+      "design": "Felt tick",
+      "variants": [
+        {
+          "file": "wav/ui_focus_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 2410822605,
+          "durationMs": 155,
+          "peakDbfs": -15.0001,
+          "sha256": "44d1b67eb51a0f262d32cfdf2e4db062b82f0668d3ec679a2bfcb2dfe69a40bb",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0079,
+          "timeRatio": 0.9959,
+          "color": 0.9879
+        },
+        {
+          "file": "wav/ui_focus_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 2623633928,
+          "durationMs": 155,
+          "peakDbfs": -15.0001,
+          "sha256": "877509bc9737db4989b60eac3e309f49a05d95b96cc8c3dd876644addffabc29",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1.0625,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9306,
+          "timeRatio": 1.0645,
+          "color": 0.7569
+        },
+        {
+          "file": "wav/ui_focus_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 481249089,
+          "durationMs": 155,
+          "peakDbfs": -15.0001,
+          "sha256": "b5b964b02b8de3364ca9b05d4620583230b77661679bd7831d39b63bf9cdd65a",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0.9375,
+              "voices": 1,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0899,
+          "timeRatio": 0.9375,
+          "color": 1.2289
+        }
+      ]
+    },
+    {
+      "id": "ui_confirm",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "emitter": "ui",
+      "priority": "core",
+      "timing": "event",
+      "material": "porcelain",
+      "design": "Rounded ascending pair",
+      "variants": [
+        {
+          "file": "wav/ui_confirm_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 483569484,
+          "durationMs": 420,
+          "peakDbfs": -10.0001,
+          "sha256": "897992a3ef468e5fc45875e1b3c9d1be4b0762ab2618bf54c68f926f63759be6",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1.0208,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0051,
+          "timeRatio": 1.0127,
+          "color": 0.9402
+        },
+        {
+          "file": "wav/ui_confirm_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1259151535,
+          "durationMs": 420,
+          "peakDbfs": -10.0001,
+          "sha256": "82ad311c595ce772a5aa7492a01f91739d2aefc3bd6be1e090e6ef8f2a418d0b",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1.0833,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9259,
+          "timeRatio": 1.0854,
+          "color": 0.7497
+        },
+        {
+          "file": "wav/ui_confirm_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3427003727,
+          "durationMs": 420,
+          "peakDbfs": -10.0001,
+          "sha256": "d48e5b79059f68d43f263007d820c7c20be31f7a7819a5727691fd840fa7062f",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0.9167,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0852,
+          "timeRatio": 0.9172,
+          "color": 1.1785
+        }
+      ]
+    },
+    {
+      "id": "ui_error",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "emitter": "ui",
+      "priority": "core",
+      "timing": "event",
+      "material": "felt",
+      "design": "Damped descending pair",
+      "variants": [
+        {
+          "file": "wav/ui_error_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1488586539,
+          "durationMs": 350,
+          "peakDbfs": -11.0003,
+          "sha256": "bc0712bb74eac48e4a9be2c274250176a63bcc371c3c33c2d4b588c059c9ab19",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 81.2708,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9949,
+          "timeRatio": 0.9911,
+          "color": 1.031
+        },
+        {
+          "file": "wav/ui_error_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1412759453,
+          "durationMs": 350,
+          "peakDbfs": -11.0003,
+          "sha256": "bd8c58c0bd270c7ad8a01ad3d5da44ad7da40a77176de7c2e45f71dae3eefa5a",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1.0833,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 88.5,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9399,
+          "timeRatio": 1.0792,
+          "color": 0.7614
+        },
+        {
+          "file": "wav/ui_error_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1912321707,
+          "durationMs": 350,
+          "peakDbfs": -11.0003,
+          "sha256": "2048931805dd18f0804f3005fdd0d6d8f59433bbb2df4acafb968adeba86a3df",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0.9167,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 75.8542,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.097,
+          "timeRatio": 0.9249,
+          "color": 1.1474
+        }
+      ]
+    },
+    {
+      "id": "ui_reward",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "emitter": "ui",
+      "priority": "core",
+      "timing": "event",
+      "material": "porcelain",
+      "design": "Three ascending notes with an airy bloom",
+      "variants": [
+        {
+          "file": "wav/ui_reward_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 4278391928,
+          "durationMs": 820,
+          "peakDbfs": -10.0001,
+          "sha256": "d79ccb854975364c1e7c441806fcc858b10ec95bcafa2e083beb0575899e0ce6",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 6,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 69.0417,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.996,
+          "timeRatio": 1.0006,
+          "color": 0.943
+        },
+        {
+          "file": "wav/ui_reward_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3913416566,
+          "durationMs": 820,
+          "peakDbfs": -10.0001,
+          "sha256": "c8a5507daa884a0df05393ec8565bb9f6554ad178dffcbbdc480d76ea379270c",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 6,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 1.0833,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 74.5208,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9385,
+          "timeRatio": 1.0799,
+          "color": 0.7816
+        },
+        {
+          "file": "wav/ui_reward_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 2974283884,
+          "durationMs": 820,
+          "peakDbfs": -10.0001,
+          "sha256": "ab57238d3b85e9f98bf27c39c0d736c8e58e22c85307cae9d12f043c44e4f43f",
+          "layers": [
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 6,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0.9375,
+              "voices": 4,
+              "rights": "synth"
+            },
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 64.3125,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0875,
+          "timeRatio": 0.9321,
+          "color": 1.1738
+        }
+      ]
+    },
+    {
+      "id": "step_gravel",
+      "phase": "gesture",
+      "trigger": "animation_marker",
+      "emitter": "ground",
+      "priority": "secondary",
+      "timing": "proposed",
+      "marker": "FootContact",
+      "material": "earth",
+      "design": "Heel / toe pressure / scattered grains",
+      "variants": [
+        {
+          "file": "wav/step_gravel_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3669903613,
+          "durationMs": 280,
+          "peakDbfs": -11.9999,
+          "sha256": "df1ace34aa267a07567d7b9394d2b80f0c1e5061884cbc8326825d0125cc3889",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 39.9167,
+              "voices": 28,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9934,
+          "timeRatio": 1.0089,
+          "color": 1.0586
+        },
+        {
+          "file": "wav/step_gravel_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 2971235909,
+          "durationMs": 280,
+          "peakDbfs": -11.9999,
+          "sha256": "165d24c5fbb5b311326cc224ad69c8ba75a346de18374d6d388cfe83823a6e9f",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 87.8542,
+              "voices": 28,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9358,
+          "timeRatio": 1.0778,
+          "color": 0.8052
+        },
+        {
+          "file": "wav/step_gravel_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 203076538,
+          "durationMs": 280,
+          "peakDbfs": -11.9999,
+          "sha256": "7a305c15ec4c1f061dd711c1482d218b86823aa96bfe6e579278eafa5f5bc111",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 0.9792,
+              "voices": 28,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.087,
+          "timeRatio": 0.9395,
+          "color": 1.1763
+        }
+      ]
+    },
+    {
+      "id": "step_grass",
+      "phase": "gesture",
+      "trigger": "animation_marker",
+      "emitter": "ground",
+      "priority": "secondary",
+      "timing": "proposed",
+      "marker": "FootContact",
+      "material": "organic",
+      "design": "Brush / sole / loose stems",
+      "variants": [
+        {
+          "file": "wav/step_grass_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 637750785,
+          "durationMs": 300,
+          "peakDbfs": -14.0001,
+          "sha256": "afff9bab490f8e0b7a6c43cbf2ad3d4830e5c6941843bf386a836cb987bef7cf",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 12.9167,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 12.9167,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 167,
+              "voices": 50,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1,
+          "timeRatio": 0.9929,
+          "color": 1.0319
+        },
+        {
+          "file": "wav/step_grass_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3147738900,
+          "durationMs": 300,
+          "peakDbfs": -14.0001,
+          "sha256": "0884824452dbc9433fb0c748d6dee3e45de808676463e5ea9248dccf1429bda4",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 13.8958,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 13.8958,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 186.5,
+              "voices": 50,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9357,
+          "timeRatio": 1.0686,
+          "color": 0.8026
+        },
+        {
+          "file": "wav/step_grass_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 382378300,
+          "durationMs": 300,
+          "peakDbfs": -14.0001,
+          "sha256": "df482609495289499108333a750d90503a04f4081e366f5fab306c5e96f780a4",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 3,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 12.125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 12.125,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 97.2083,
+              "voices": 50,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0764,
+          "timeRatio": 0.9329,
+          "color": 1.1929
+        }
+      ]
+    },
+    {
+      "id": "step_wood",
+      "phase": "gesture",
+      "trigger": "animation_marker",
+      "emitter": "ground",
+      "priority": "secondary",
+      "timing": "proposed",
+      "marker": "FootContact",
+      "material": "wood",
+      "design": "Heel / board modes / toe",
+      "variants": [
+        {
+          "file": "wav/step_wood_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 818992757,
+          "durationMs": 290,
+          "peakDbfs": -12.9998,
+          "sha256": "8c127bcae2595cc78cff19dd6448eced8bb7fcfb738931585800a3a485b91608",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 8,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 58.5833,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0028,
+          "timeRatio": 1.0097,
+          "color": 1.0347
+        },
+        {
+          "file": "wav/step_wood_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1847459345,
+          "durationMs": 290,
+          "peakDbfs": -12.9998,
+          "sha256": "c77791de04189be09c7d43bdcb441f1430ad50679dfe44ccb52cbac8b8fe0a9a",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 8,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 62.8333,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9354,
+          "timeRatio": 1.0788,
+          "color": 0.7705
+        },
+        {
+          "file": "wav/step_wood_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1052668021,
+          "durationMs": 290,
+          "peakDbfs": -12.9998,
+          "sha256": "26f5938bfaf6b98c16a40d80514d2d1f4704e8bfb6ef37b8bc11d606fb92de80",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 8,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 68.7917,
+              "voices": 1,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0754,
+          "timeRatio": 0.9395,
+          "color": 1.2616
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "emitter": "ground",
+      "priority": "secondary",
+      "timing": "event",
+      "material": "earth",
+      "design": "Two soles / transfer of weight / loose dust",
+      "variants": [
+        {
+          "file": "wav/landing_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3526199715,
+          "durationMs": 520,
+          "peakDbfs": -7.5001,
+          "sha256": "c501ec993d47c3c764e895e2ae4cd1b4b3d0577f89560e1343cded592ae6073c",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 288.9792,
+              "voices": 43,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0036,
+          "timeRatio": 1.0075,
+          "color": 0.9481
+        },
+        {
+          "file": "wav/landing_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 241295005,
+          "durationMs": 520,
+          "peakDbfs": -7.5001,
+          "sha256": "c2ad130375d5fd2e79047cc1d4730b8ee76ccfa22464954f983c2db53c2089c2",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 276.1458,
+              "voices": 43,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9346,
+          "timeRatio": 1.0757,
+          "color": 0.7833
+        },
+        {
+          "file": "wav/landing_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3856861885,
+          "durationMs": 520,
+          "peakDbfs": -7.5001,
+          "sha256": "d0baf64fadf93a5de5c05cdc47afaccff3d3e3c5eb38eeda63156f0d7106294f",
+          "layers": [
+            {
+              "role": "attack",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "body",
+              "source": "osc",
+              "offsetMs": 0,
+              "voices": 2,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 15.2292,
+              "voices": 43,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0844,
+          "timeRatio": 0.9211,
+          "color": 1.2467
+        }
+      ]
+    },
+    {
+      "id": "ambience_forest",
+      "phase": "residue",
+      "trigger": "game_event",
+      "emitter": "source",
+      "priority": "decorative",
+      "timing": "event",
+      "loop": true,
+      "material": "organic",
+      "design": "Wind and canopy, periodic overlap, no bird calls",
+      "variants": [
+        {
+          "file": "wav/ambience_forest_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 1921315625,
+          "durationMs": 6000,
+          "peakDbfs": -18.0005,
+          "sha256": "361d90b4dcc7a9edb9844357e531c72a8cf12d92858d97f4563fb340e385d866",
+          "layers": [
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 8,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 1904.6042,
+              "voices": 17,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0022,
+          "timeRatio": 1,
+          "color": 1.0476
+        },
+        {
+          "file": "wav/ambience_forest_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 141386093,
+          "durationMs": 6000,
+          "peakDbfs": -18.0005,
+          "sha256": "c10bdeaa62a94ce133ff579db26d8cbd8cde95a80830ba40977b8d53644c17e0",
+          "layers": [
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 8,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 368.6458,
+              "voices": 17,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 0.9201,
+          "timeRatio": 1,
+          "color": 0.8102
+        },
+        {
+          "file": "wav/ambience_forest_03.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "seed": 3901838814,
+          "durationMs": 6000,
+          "peakDbfs": -18.0005,
+          "sha256": "7c286addcfe9ccfa849f50dfc92d78f7fec9f994ce181fbe0eff5f2b5c3202a5",
+          "layers": [
+            {
+              "role": "body",
+              "source": "band noise",
+              "offsetMs": 0,
+              "voices": 8,
+              "rights": "synth"
+            },
+            {
+              "role": "tail",
+              "source": "band noise",
+              "offsetMs": 2723.6667,
+              "voices": 17,
+              "rights": "synth"
+            }
+          ],
+          "pitchRatio": 1.0777,
+          "timeRatio": 1,
+          "color": 1.2729
+        }
+      ]
+    }
+  ]
+}

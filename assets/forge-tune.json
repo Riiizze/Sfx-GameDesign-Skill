@@ -1,0 +1,5 @@
+{
+  "hit":{"attackDb":-2,"bodyDb":1.8,"tailDb":-3.5,"semitones":-1.2,"stretch":1.09},
+  "ui_reward":{"tailDb":-5,"trimDb":-2,"stretch":0.91},
+  "step_grass":{"attackDb":-2,"tailDb":2.5,"trimDb":-1}
+}

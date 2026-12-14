@@ -1,0 +1,16 @@
+; Independent SFX test project. No network or main-game dependencies.
+config_version=5
+
+[application]
+config/name="Signal Yard"
+run/main_scene="res://main.tscn"
+
+[audio]
+driver/mix_rate=48000
+
+[display]
+window/size/viewport_width=620
+window/size/viewport_height=300
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

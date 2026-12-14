@@ -1,0 +1,139 @@
+{
+  "slotMs": 820,
+  "normalization": "One common gain.",
+  "sheet": [
+    {
+      "trial": 1,
+      "startMs": 0,
+      "id": "hit",
+      "variant": 1,
+      "weightedEnergyDb": 21.4205
+    },
+    {
+      "trial": 2,
+      "startMs": 820,
+      "id": "heavy_hit",
+      "variant": 1,
+      "weightedEnergyDb": 25.3902
+    },
+    {
+      "trial": 3,
+      "startMs": 1640,
+      "id": "crit",
+      "variant": 1,
+      "weightedEnergyDb": 23.6387
+    },
+    {
+      "trial": 4,
+      "startMs": 2460,
+      "id": "block",
+      "variant": 1,
+      "weightedEnergyDb": 20.5159
+    },
+    {
+      "trial": 5,
+      "startMs": 3280,
+      "id": "miss",
+      "variant": 1,
+      "weightedEnergyDb": 20.7451
+    },
+    {
+      "trial": 6,
+      "startMs": 4100,
+      "id": "ko",
+      "variant": 1,
+      "weightedEnergyDb": 26.4416
+    },
+    {
+      "trial": 7,
+      "startMs": 5130,
+      "id": "whoosh",
+      "variant": 1,
+      "weightedEnergyDb": 18.8134
+    },
+    {
+      "trial": 8,
+      "startMs": 5950,
+      "id": "parry",
+      "variant": 1,
+      "weightedEnergyDb": 22.2577
+    },
+    {
+      "trial": 9,
+      "startMs": 6770,
+      "id": "hit_ice",
+      "variant": 1,
+      "weightedEnergyDb": 21.6693
+    },
+    {
+      "trial": 10,
+      "startMs": 7590,
+      "id": "hit_pulse",
+      "variant": 1,
+      "weightedEnergyDb": 22.397
+    },
+    {
+      "trial": 11,
+      "startMs": 8410,
+      "id": "ui_focus",
+      "variant": 1,
+      "weightedEnergyDb": 11.3411
+    },
+    {
+      "trial": 12,
+      "startMs": 9230,
+      "id": "ui_confirm",
+      "variant": 1,
+      "weightedEnergyDb": 21.7712
+    },
+    {
+      "trial": 13,
+      "startMs": 10050,
+      "id": "ui_error",
+      "variant": 1,
+      "weightedEnergyDb": 19.3741
+    },
+    {
+      "trial": 14,
+      "startMs": 10870,
+      "id": "ui_reward",
+      "variant": 1,
+      "weightedEnergyDb": 23.656
+    },
+    {
+      "trial": 15,
+      "startMs": 11840,
+      "id": "step_gravel",
+      "variant": 1,
+      "weightedEnergyDb": 15.4326
+    },
+    {
+      "trial": 16,
+      "startMs": 12660,
+      "id": "step_grass",
+      "variant": 1,
+      "weightedEnergyDb": 14.2415
+    },
+    {
+      "trial": 17,
+      "startMs": 13480,
+      "id": "step_wood",
+      "variant": 1,
+      "weightedEnergyDb": 14.2815
+    },
+    {
+      "trial": 18,
+      "startMs": 14300,
+      "id": "landing",
+      "variant": 1,
+      "weightedEnergyDb": 22.6879
+    },
+    {
+      "trial": 19,
+      "startMs": 15120,
+      "id": "ambience_forest",
+      "variant": 1,
+      "weightedEnergyDb": 27.0849
+    }
+  ]
+}

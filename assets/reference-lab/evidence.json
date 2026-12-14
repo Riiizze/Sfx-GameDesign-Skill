@@ -1,0 +1,259 @@
+{
+  "source": "Original procedural scenes + synthesis; no samples, stock media or fonts.",
+  "fps": 60,
+  "referenceRate": 48000,
+  "detector": "AAC decoded mono; 2 ms RMS >= -36 dBFS; merge gaps <= 32 ms. Witnesses: first yellow spark and mint status indicator.",
+  "clips": [
+    {
+      "name": "duel-A.mp4",
+      "master": {
+        "windMs": 83.33,
+        "releaseMs": 300,
+        "contactMs": 500,
+        "confirmedMs": 516.67,
+        "audioCueMs": [
+          683.33
+        ]
+      },
+      "observed": {
+        "frames": 96,
+        "contactSpark": {
+          "frame": 30,
+          "ms": 500,
+          "previousMs": 483.33
+        },
+        "resultBadge": {
+          "frame": 31,
+          "ms": 516.67,
+          "previousMs": 500
+        },
+        "regions": [
+          {
+            "startMs": 318,
+            "endMs": 428
+          },
+          {
+            "startMs": 682,
+            "endMs": 900
+          }
+        ],
+        "firstAttackMinusBadgeMs": 165.33,
+        "postContactRegions": 1,
+        "beforeStepDbfs": -34.06,
+        "stepWindowDbfs": -41.98,
+        "videoPixelHash": "9a687eb682c0f8f8c3d93dca54f215fd0be602362420f9baeaabfdb58d43c913"
+      }
+    },
+    {
+      "name": "duel-B.mp4",
+      "master": {
+        "windMs": 83.33,
+        "releaseMs": 300,
+        "contactMs": 500,
+        "confirmedMs": 516.67,
+        "audioCueMs": [
+          516.67
+        ]
+      },
+      "observed": {
+        "frames": 96,
+        "contactSpark": {
+          "frame": 30,
+          "ms": 500,
+          "previousMs": 483.33
+        },
+        "resultBadge": {
+          "frame": 31,
+          "ms": 516.67,
+          "previousMs": 500
+        },
+        "regions": [
+          {
+            "startMs": 318,
+            "endMs": 428
+          },
+          {
+            "startMs": 516,
+            "endMs": 726
+          }
+        ],
+        "firstAttackMinusBadgeMs": -0.67,
+        "postContactRegions": 1,
+        "beforeStepDbfs": -58.84,
+        "stepWindowDbfs": null,
+        "videoPixelHash": "9a687eb682c0f8f8c3d93dca54f215fd0be602362420f9baeaabfdb58d43c913"
+      }
+    },
+    {
+      "name": "puzzle-A.mp4",
+      "master": {
+        "windMs": 116.67,
+        "releaseMs": 366.67,
+        "contactMs": 550,
+        "confirmedMs": 566.67,
+        "audioCueMs": [
+          566.67,
+          733.33
+        ]
+      },
+      "observed": {
+        "frames": 96,
+        "contactSpark": {
+          "frame": 33,
+          "ms": 550,
+          "previousMs": 533.33
+        },
+        "resultBadge": {
+          "frame": 34,
+          "ms": 566.67,
+          "previousMs": 550
+        },
+        "regions": [
+          {
+            "startMs": 116,
+            "endMs": 162
+          },
+          {
+            "startMs": 566,
+            "endMs": 668
+          },
+          {
+            "startMs": 732,
+            "endMs": 832
+          }
+        ],
+        "firstAttackMinusBadgeMs": -0.67,
+        "postContactRegions": 2,
+        "beforeStepDbfs": -94.49,
+        "stepWindowDbfs": null,
+        "videoPixelHash": "753b20983b30b5d56d55e1bafb474eb1868ed52603a83644f4c9f215ec5088c1"
+      }
+    },
+    {
+      "name": "puzzle-B.mp4",
+      "master": {
+        "windMs": 116.67,
+        "releaseMs": 366.67,
+        "contactMs": 550,
+        "confirmedMs": 566.67,
+        "audioCueMs": [
+          566.67
+        ]
+      },
+      "observed": {
+        "frames": 96,
+        "contactSpark": {
+          "frame": 33,
+          "ms": 550,
+          "previousMs": 533.33
+        },
+        "resultBadge": {
+          "frame": 34,
+          "ms": 566.67,
+          "previousMs": 550
+        },
+        "regions": [
+          {
+            "startMs": 116,
+            "endMs": 162
+          },
+          {
+            "startMs": 566,
+            "endMs": 668
+          }
+        ],
+        "firstAttackMinusBadgeMs": -0.67,
+        "postContactRegions": 1,
+        "beforeStepDbfs": null,
+        "stepWindowDbfs": null,
+        "videoPixelHash": "753b20983b30b5d56d55e1bafb474eb1868ed52603a83644f4c9f215ec5088c1"
+      }
+    },
+    {
+      "name": "trail-A.mp4",
+      "master": {
+        "windMs": 133.33,
+        "releaseMs": 283.33,
+        "contactMs": 583.33,
+        "confirmedMs": 583.33,
+        "audioCueMs": [
+          583.33
+        ],
+        "nextStepMs": 916.67
+      },
+      "observed": {
+        "frames": 96,
+        "contactSpark": {
+          "frame": 35,
+          "ms": 583.33,
+          "previousMs": 566.67
+        },
+        "resultBadge": {
+          "frame": 35,
+          "ms": 583.33,
+          "previousMs": 566.67
+        },
+        "regions": [
+          {
+            "startMs": 298,
+            "endMs": 380
+          },
+          {
+            "startMs": 582,
+            "endMs": 1154
+          }
+        ],
+        "firstAttackMinusBadgeMs": -1.33,
+        "postContactRegions": 1,
+        "beforeStepDbfs": -27.85,
+        "stepWindowDbfs": -23.26,
+        "videoPixelHash": "412cdc6692a9b04ced97835210f6f2018ef742d230f19888cfa4b35b02de7913"
+      }
+    },
+    {
+      "name": "trail-B.mp4",
+      "master": {
+        "windMs": 133.33,
+        "releaseMs": 283.33,
+        "contactMs": 583.33,
+        "confirmedMs": 583.33,
+        "audioCueMs": [
+          583.33
+        ],
+        "nextStepMs": 916.67
+      },
+      "observed": {
+        "frames": 96,
+        "contactSpark": {
+          "frame": 35,
+          "ms": 583.33,
+          "previousMs": 566.67
+        },
+        "resultBadge": {
+          "frame": 35,
+          "ms": 583.33,
+          "previousMs": 566.67
+        },
+        "regions": [
+          {
+            "startMs": 298,
+            "endMs": 380
+          },
+          {
+            "startMs": 582,
+            "endMs": 748
+          },
+          {
+            "startMs": 916,
+            "endMs": 970
+          }
+        ],
+        "firstAttackMinusBadgeMs": -1.33,
+        "postContactRegions": 2,
+        "beforeStepDbfs": -65.25,
+        "stepWindowDbfs": -24.27,
+        "videoPixelHash": "412cdc6692a9b04ced97835210f6f2018ef742d230f19888cfa4b35b02de7913"
+      }
+    }
+  ]
+}

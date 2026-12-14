@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listening Benchmark · Game SFX Design</title>
+<style>@@STYLE@@</style><main>
+<header><p class="eyebrow">GAME SFX DESIGN / UJI DENGAR OFFLINE</p><h1>Listening Benchmark</h1>
+<p class="sub">Bisakah kamu mengenali hasil hanya dari suara? Pakai volume nyaman yang sama. Jalankan satu sesi per perangkat dan kondisi. Nama pribadi tidak perlu.</p></header>
+<section><h2>Kondisi uji</h2><div class="controls" id="context">
+<label>Adegan<select id="scene"></select></label>
+<label>Mix<select id="condition"><option value="isolated">Cue saja</option><option value="busy">Musik + ambience + SFX</option></select></label>
+<label>Perangkat<select id="device"><option value="unspecified">Belum dicatat</option><option value="phone">Speaker HP fisik</option><option value="headphone">Headphone</option><option value="other">Perangkat lain</option><option value="simulation">Simulasi saja</option></select></label>
+<label>Model/perangkat dan setting<input type="text" id="note" maxlength="100" placeholder="Contoh: A06, volume 45%"></label>
+<label>Jalur<select id="mode"><option value="mono">Mono</option><option value="native">Kanal asli</option></select></label>
+<label>Kode pendengar anonim, opsional<input type="text" id="listener" maxlength="24" placeholder="Contoh: P01"></label>
+<label>Seed opsional<input type="number" id="seed" min="0" max="4294967295" placeholder="Acak jika kosong"></label>
+</div><p class="sub">Level disetarakan dengan RMS 120 ms setelah onset. Bukan LUFS atau pengukuran persepsi loudness. Mix ramai sintetis tetap sama untuk A/B; bukan simulasi speaker HP.</p>
+<div class="row"><button id="start" class="major">Mulai uji buta</button><button id="stop" disabled>Batalkan sesi</button></div>
+<output id="status" aria-live="polite"></output></section>
+<section id="blind" hidden><h2 id="progress" aria-live="polite"></h2>
+<div class="row"><button id="listen" class="major">Putar sampel</button><span id="sample" aria-live="polite"></span></div>
+<p>Pilih bunyi yang terdengar. Tidak ada petunjuk visual atau skor per ronde.</p>
+<div id="answers" class="row"></div></section>
+<section id="compare"><h2>Bandingkan level A/B di luar uji</h2><p class="sub">Lebih baik setelah uji buta. Putar X dan Y; edisinya disembunyikan sampai dibuka. Jika belum membawa revisi, pembanding memakai varian baseline lain.</p>
+<div class="controls"><label>Cue<select id="compareCue"></select></label></div>
+<div class="row"><button id="x">Putar X</button><button id="y">Putar Y</button><button id="reveal">Ungkap X/Y</button></div>
+<output id="ab" aria-live="polite"></output></section>
+<section><h2>Skor dan matriks kebingungan</h2>
+<p class="sub">Baris: cue sebenarnya. Kolom: jawaban. Ini sesi individu dan tidak digabung dengan sesi lain. Target pilot duel 8/10 per kondisi pada perangkat fisik, bukan klaim kelulusan otomatis.</p>
+<div id="result" class="pane" role="status">Belum ada sesi selesai.</div>
+<div class="row"><button id="export" disabled>Ekspor semua sesi JSON</button><button id="csv" disabled>Matriks CSV</button></div></section>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+@@CODE@@
+const $=id=>document.getElementById(id);
+const sourcePacks=JSON.parse($('data').textContent),sessions=[],cache=new Map();
+const packs=Object.fromEntries(Object.entries(sourcePacks).map(([k,v])=>[k,v?.cues]));
+const names={duel:'Duel',puzzle:'Puzzle',exploration:'Eksplorasi',hit:'Hit',crit:'Crit',block:'Block',miss:'Miss',landing:'Mendarat',
+ step_grass:'Rumput',step_gravel:'Kerikil',step_wood:'Kayu',ui_focus:'Fokus',ui_confirm:'Konfirmasi',ui_error:'Ditolak',ui_reward:'Hadiah',unsure:'Tidak yakin'};
+let ac,source,serial=0,round=null,setup=false,position=0,ar=null,touched=false,comparison=null;
+const text=(id,s)=>$(id).textContent=s;
+function opt(e,key,label){const o=document.createElement('option');o.value=key;o.textContent=label;e.append(o);}
+const available=Object.entries(GROUPS).filter(([,ids])=>ids.every(id=>packs.baseline[id]?.length));
+for(const [key] of available)opt($('scene'),key,names[key]);
+function resetAB(){
+ comparison=null;text('ab','');
+ $('compareCue').replaceChildren();for(const cue of GROUPS[$('scene').value]||[])opt($('compareCue'),cue,names[cue]);
+}
+resetAB();
+function halt(){
+ serial++;if(source){try{source.stop()}catch{}source=null;}
+}
+$('scene').onchange=()=>{halt();resetAB();};
+for(const key of ['condition','mode','compareCue'])$(key).addEventListener('change',()=>{halt();comparison=null;text('ab','');});
+function toggle(active){
+ for(const el of document.querySelectorAll('#context input,#context select'))el.disabled=active;
+ $('start').disabled=active;$('stop').disabled=!active;
+ $('compare').hidden=active;$('blind').hidden=!round;
+}
+function ctx(){
+ if(!ac)ac=new AudioContext({sampleRate:48000});
+ return ac.resume();
+}
+async function decode(edition,cue,index){
+ const key=edition+':'+cue+':'+index;
+ if(!cache.has(key)){
+   const a=Uint8Array.from(atob(packs[edition][cue][index].wav),c=>c.charCodeAt(0));
+   cache.set(key,await ac.decodeAudioData(a.buffer));
+ }
+ return cache.get(key);
+}
+function contextInfo(){
+ return {scene:$('scene').value,condition:$('condition').value,device:$('device').value,deviceNote:$('note').value.trim(),listenerCode:$('listener').value.trim(),mode:$('mode').value};
+}
+const hasRevision=scene=>GROUPS[scene].every(id=>packs.revision?.[id]?.length);
+async function prepare(context,requests){
+ const items=await Promise.all(requests.map(async req=>{
+   const b=await decode(req.edition,req.actual,req.index);
+   if(b.duration>1.5)throw Error('Cue di atas 1,5 detik; pendekkan sebelum uji.');
+   const a=fold(Array.from({length:b.numberOfChannels},(_,i)=>b.getChannelData(i)),context.mode==='mono');
+   return {...req,a,spec:levelSpec(a,ac.sampleRate)};
+ }));
+ const plan=gainPlan(items.map(x=>x.spec));
+ for(let i=0;i<items.length;i++)items[i].gain=plan.gains[i];
+ return {items,target:plan.target,context};
+}
+function play(item,context,done){
+ halt();
+ const sr=ac.sampleRate,duration=2,dur=Math.round(sr*duration),base=Math.round(sr*.38);
+ const a=ac.createBuffer(item.a.length,dur,sr);
+ const rand=dice(item.bedSeed),bed=new Float32Array(dur);
+ if(context.condition==='busy'){
+   let low=0;
+   for(let i=0;i<dur;i++){
+     const t=i/sr,n=rand()*2-1;
+     low=.985*low+.015*n;
+     const pad=.047*Math.sin(2*Math.PI*131*t)+.024*Math.sin(2*Math.PI*196*t+.3)+.012*Math.sin(2*Math.PI*293*t);
+     const transient=(.061*Math.exp(-61*Math.max(t-.27,0))*(t>=.27)+.052*Math.exp(-30*Math.max(t-.44,0))*(t>=.44));
+     bed[i]=(pad+low*.34+n*transient)*Math.min(1,t*18,(duration-t)*12);
+   }
+ }
+ for(let ch=0;ch<item.a.length;ch++){
+   const out=a.getChannelData(ch);out.set(bed);
+   for(let i=0;i<item.a[ch].length&&base+i<dur;i++)out[base+i]+=item.a[ch][i]*item.gain;
+   for(let i=0;i<dur;i++){
+     if(Math.abs(out[i])>=.89)throw Error('Mix melewati batas peak preview.');
+     // Fixed end fade prevents abrupt truncation of any imported tail.
+     out[i]*=Math.min(1,(dur-i)/(sr*.02));
+   }
+ }
+ const s=ac.createBufferSource();
+ s.buffer=a;s.connect(ac.destination);
+ const tk=serial;
+ s.onended=()=>{s.disconnect();if(serial===tk){source=null;done?.();}};
+ source=s;s.start();
+}
+function reset(){
+ halt();setup=false;round=null;ar=null;touched=false;toggle(false);
+}
+$('start').onclick=async()=>{
+ if(setup||round)return;
+ const c=contextInfo();
+ if(c.device==='unspecified'||!c.deviceNote){text('status','Isi perangkat dan model/setting. Untuk tes teknis pilih Simulasi saja.');return;}
+ const val=$('seed').value,seed=val===''?crypto.getRandomValues(new Uint32Array(1))[0]:Number(val);
+ setup=true;halt();toggle(true);const tk=serial;text('status','Menyiapkan klip...');
+ try{
+   await ctx();
+   const req=trials({scene:c.scene,revised:hasRevision(c.scene),seed}).map(r=>({...r,index:Math.floor(r.variantRoll*packs[r.edition][r.actual].length)}));
+   const p=await prepare(c,req);
+   if(tk!==serial)return;
+   round={...p,seed,answers:[],started:new Date().toISOString()};setup=false;position=0;toggle(true);next();
+   text('status','Skor tersembunyi sampai sesi berakhir.');
+ }catch(e){if(tk===serial){reset();text('status',e.message);}}
+};
+$('stop').onclick=()=>{reset();text('status','Sesi dibatalkan; skor tidak disimpan.');};
+function next(){
+ touched=false;ar=null;text('sample','');
+ text('progress','Ronde '+(position+1)+' / '+round.items.length);
+ $('answers').replaceChildren();
+ for(const answer of [...GROUPS[round.context.scene],'unsure']){
+   const b=document.createElement('button');b.type='button';b.textContent=names[answer];b.disabled=true;
+   b.onclick=()=>submit(answer);$('answers').append(b);
+ }
+}
+$('listen').onclick=()=>{
+ if(!round)return;
+ touched=false;for(const b of $('answers').children)b.disabled=true;
+ const r=round.items[position];
+ try{
+   play(r,round.context,()=>{touched=true;for(const b of $('answers').children)b.disabled=false;text('sample','Sampel sudah diputar.');});
+   ar=(ar||0)+1;text('sample','Memutar...');
+ }catch(e){text('sample',e.message);}
+};
+function submit(answer){
+ if(!round||!touched)return;
+ const r=round.items[position];
+ round.answers.push({trial:position+1,pair:r.id,actual:r.actual,answer,edition:r.edition,variant:r.index+1,plays:ar,bedSeed:r.bedSeed});
+ if(++position<round.items.length){next();return;}
+ const summary={};
+ for(const edition of new Set(round.answers.map(x=>x.edition)))
+   summary[edition]=matrix(round.answers.filter(x=>x.edition===edition),GROUPS[round.context.scene]);
+ const saved={...round.context,seed:round.seed,started:round.started,analysis:{normalization:'RMS 120ms; shared target',targetRms:round.target,masker:'builtin-synthetic-v1'},
+   summary,trials:round.answers};
+ sessions.push(saved);reset();render(saved);
+}
+function render(s){
+ const host=$('result');host.replaceChildren();
+ for(const [edition,r] of Object.entries(s.summary)){
+   const title=document.createElement('h3');title.textContent=(edition==='baseline'?'Baseline':'Revisi')+' · '+r.correct+' / '+r.total+' benar';host.append(title);
+   const tbl=document.createElement('table'),head=tbl.createTHead().insertRow(), cols=[...GROUPS[s.scene],'unsure'];
+   for(const k of ['Cue',...cols]){const h=document.createElement('th');h.scope='col';h.textContent=names[k]||k;head.append(h);}
+   for(const [actual,data] of Object.entries(r.matrix)){
+     const tr=tbl.insertRow();const h=document.createElement('th');h.scope='row';h.textContent=names[actual];tr.append(h);
+     for(const k of cols)tr.insertCell().textContent=data[k];
+   }
+   host.append(tbl);
+ }
+ $('export').disabled=$('csv').disabled=false;
+ text('status','Sesi selesai: '+names[s.scene]+' / '+s.condition+' / '+s.device+'. Total tersimpan di tab: '+sessions.length+'.');
+}
+async function compare(slot) {
+ const c=contextInfo(),id=$('compareCue').value;
+ halt();const tk=serial;
+ try{
+   await ctx();
+   if(!comparison){
+    const b=packs.baseline[id].length,v=hasRevision(c.scene),other=v?'revision':'baseline';const bedSeed=1023;
+    const random=crypto.getRandomValues(new Uint32Array(1))[0]&1;
+    const req=[{actual:id,index:0,edition:'baseline',bedSeed},{actual:id,index:v?0:Math.min(1,b-1),edition:other,bedSeed}];
+    if(random)req.reverse();
+    const p=await prepare(c,req);
+    if(tk!==serial)return;
+    comparison=p;
+   }
+   play(comparison.items[slot],c);text('ab','Memutar '+(slot===0?'X':'Y')+'.');
+ }catch(e){text('ab',e.message);}
+}
+$('x').onclick=()=>compare(0);$('y').onclick=()=>compare(1);
+$('reveal').onclick=()=>text('ab',comparison?comparison.items.map((x,i)=>(i?'Y':'X')+' = '+x.edition+' / varian '+(x.index+1)).join(' · '):'Putar X atau Y dulu.');
+function download(name,type,raw){
+ const url=URL.createObjectURL(new Blob([raw],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+$('export').onclick=()=>download('listening-benchmark.json','application/json',JSON.stringify({reportVersion:1,packHashes:Object.fromEntries(Object.entries(sourcePacks).filter(([,v])=>v).map(([k,v])=>[k,v.contentSha256])),sampleSizeNote:'Distinct anonymous codes only; uncoded sessions cannot establish listener count.',codedListeners:new Set(sessions.map(s=>s.listenerCode).filter(Boolean)).size,uncodedSessions:sessions.filter(s=>!s.listenerCode).length,sessions},null,2));
+$('csv').onclick=()=>{
+ const rows=['session,scene,condition,device,edition,cue,answer,n'];
+ sessions.forEach((s,i)=>Object.entries(s.summary).forEach(([edition,r])=>Object.entries(r.matrix).forEach(([cue,a])=>
+  Object.entries(a).forEach(([k,n])=>rows.push([i+1,s.scene,s.condition,s.device,edition,cue,k,n].join(','))))));
+ download('listening-confusion.csv','text/csv',rows.join('\n')+'\n');
+};
+</script></main></html>

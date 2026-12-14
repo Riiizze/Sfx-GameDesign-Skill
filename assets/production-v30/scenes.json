@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "id": "action", "title": "Action stylized · Arena Ember",
+      "brief": "Duel cepat. Bedakan hit, block, dan crit di atas ambience. Siluet whoosh tidak menyatakan damage.",
+      "durationMs": 3200,
+      "events": [
+        {"at":0,"type":"game","key":"arena-bed","cue":"ambience_forest","variant":1,"gainDb":-20},
+        {"at":250,"type":"marker","key":"a1","marker":"Swing","cue":"whoosh","variant":1,"gainDb":-7},
+        {"at":490,"type":"result","key":"a1","authority":"predicted","index":0,"target":"b","outcome":"hit","variant":1},
+        {"at":510,"type":"result","key":"a1","authority":"confirmed","index":0,"target":"b","outcome":"hit","variant":1},
+        {"at":514,"type":"result","key":"a1","authority":"confirmed","index":0,"target":"b","outcome":"hit","variant":1},
+        {"at":522,"type":"visual","key":"sparks","cue":"crit"},
+        {"at":1050,"type":"marker","key":"a2","marker":"Swing","cue":"whoosh","variant":2,"gainDb":-7},
+        {"at":1280,"type":"result","key":"a2","authority":"confirmed","index":0,"target":"b","outcome":"block","variant":1},
+        {"at":1780,"type":"marker","key":"a3","marker":"Swing","cue":"whoosh","variant":3,"gainDb":-7},
+        {"at":2040,"type":"result","key":"a3","authority":"confirmed","index":0,"target":"b","outcome":"crit","variant":2},
+        {"at":2150,"type":"result","key":"a3","authority":"confirmed","index":1,"target":"c","outcome":"hit","variant":2,"gainDb":-5}
+      ],
+      "expect":["ambience_forest","whoosh","hit","whoosh","block","whoosh","crit","hit"]
+    },
+    {
+      "id": "puzzle", "title": "Puzzle/cozy · Rumah Kaca",
+      "brief": "Pilih, gagal, coba lagi, buka kunci dan klaim. Kilat animasi dan event konfirmasi yang dikirim ulang tidak boleh membunyikan sukses dua kali.",
+      "durationMs": 2900,
+      "events": [
+        {"at":100,"type":"game","key":"focus-1","cue":"ui_focus","variant":1,"gainDb":-7},
+        {"at":435,"type":"game","key":"deny-1","cue":"ui_error","variant":2,"gainDb":-2},
+        {"at":470,"type":"game","key":"deny-1","cue":"ui_error","variant":2,"gainDb":-2},
+        {"at":690,"type":"visual","key":"error-nudge","cue":"ui_error"},
+        {"at":985,"type":"game","key":"focus-2","cue":"ui_focus","variant":2,"gainDb":-7},
+        {"at":1480,"type":"game","key":"unlock-1","cue":"ui_confirm","variant":3,"gainDb":-3},
+        {"at":1490,"type":"visual","key":"gate-light","cue":"ui_confirm"},
+        {"at":1650,"type":"game","key":"unlock-1","cue":"ui_confirm","variant":3,"gainDb":-3},
+        {"at":2050,"type":"game","key":"reward-1","cue":"ui_reward","variant":2,"gainDb":-2}
+      ],
+      "expect":["ui_focus","ui_error","ui_focus","ui_confirm","ui_reward"]
+    },
+    {
+      "id": "exploration", "title": "Exploration · Jalur Stasiun",
+      "brief": "Ada ambience, langkah di rumput dan kerikil, lalu mendarat di kayu. Lapisan ambience tidak boleh menjadi petunjuk palsu terjadinya langkah.",
+      "durationMs": 3600,
+      "events": [
+        {"at":0,"type":"game","key":"wind-bed","cue":"ambience_forest","variant":2,"gainDb":-18},
+        {"at":375,"type":"marker","key":"step-1","marker":"FootContact","cue":"step_grass","variant":1,"gainDb":-3},
+        {"at":750,"type":"marker","key":"step-2","marker":"FootContact","cue":"step_grass","variant":2,"gainDb":-3},
+        {"at":1180,"type":"marker","key":"step-3","marker":"FootContact","cue":"step_gravel","variant":1,"gainDb":-3},
+        {"at":1420,"type":"visual","key":"wind-trail","cue":"landing"},
+        {"at":1850,"type":"game","key":"landing-1","cue":"landing","variant":2,"gainDb":-2},
+        {"at":2470,"type":"marker","key":"step-4","marker":"FootContact","cue":"step_wood","variant":3,"gainDb":-4},
+        {"at":2950,"type":"marker","key":"step-5","marker":"FootContact","cue":"step_wood","variant":1,"gainDb":-4}
+      ],
+      "expect":["ambience_forest","step_grass","step_grass","step_gravel","landing","step_wood","step_wood"]
+    }
+  ]
+}

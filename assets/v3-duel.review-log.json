@@ -1,0 +1,56 @@
+{
+  "reviewLogVersion": 1,
+  "clock": "common capture origin; synthetic v2 duel A/B",
+  "events": [
+    {
+      "kind": "marker",
+      "atMs": 83.33,
+      "sourceId": "pilot",
+      "castId": "demo",
+      "marker": "Draw"
+    },
+    {
+      "kind": "marker",
+      "atMs": 300,
+      "sourceId": "pilot",
+      "castId": "demo",
+      "marker": "Cast"
+    },
+    {
+      "kind": "result",
+      "atMs": 500,
+      "sourceId": "pilot",
+      "castId": "demo",
+      "hitIndex": 0,
+      "targetId": "gate",
+      "outcome": "hit",
+      "authority": "predicted"
+    },
+    {
+      "kind": "result",
+      "atMs": 516.67,
+      "sourceId": "pilot",
+      "castId": "demo",
+      "hitIndex": 0,
+      "targetId": "gate",
+      "outcome": "hit",
+      "authority": "confirmed"
+    },
+    {
+      "kind": "result",
+      "atMs": 518,
+      "sourceId": "pilot",
+      "castId": "demo",
+      "hitIndex": 0,
+      "targetId": "gate",
+      "outcome": "hit",
+      "authority": "confirmed"
+    },
+    {
+      "kind": "close",
+      "atMs": 1250,
+      "sourceId": "pilot",
+      "castId": "demo"
+    }
+  ]
+}

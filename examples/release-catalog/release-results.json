@@ -1,0 +1,533 @@
+{
+  "gate": "pass",
+  "scope": "release asset gates only; no legal determinations, true peak or runtime claims",
+  "errors": [],
+  "metrics": [
+    {
+      "id": "hit",
+      "role": "master",
+      "path": "assets/golden/wav/hit_01.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "hit",
+      "role": "master",
+      "path": "assets/golden/wav/hit_02.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "hit",
+      "role": "master",
+      "path": "assets/golden/wav/hit_03.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "heavy_hit",
+      "role": "master",
+      "path": "assets/golden/wav/heavy_hit_01.wav",
+      "peakDbfs": -4.5,
+      "channels": 1,
+      "frames": 22800,
+      "seamRatio": null
+    },
+    {
+      "id": "heavy_hit",
+      "role": "master",
+      "path": "assets/golden/wav/heavy_hit_02.wav",
+      "peakDbfs": -4.5,
+      "channels": 1,
+      "frames": 22800,
+      "seamRatio": null
+    },
+    {
+      "id": "heavy_hit",
+      "role": "master",
+      "path": "assets/golden/wav/heavy_hit_03.wav",
+      "peakDbfs": -4.5,
+      "channels": 1,
+      "frames": 22800,
+      "seamRatio": null
+    },
+    {
+      "id": "crit",
+      "role": "master",
+      "path": "assets/golden/wav/crit_01.wav",
+      "peakDbfs": -4.8,
+      "channels": 1,
+      "frames": 17280,
+      "seamRatio": null
+    },
+    {
+      "id": "crit",
+      "role": "master",
+      "path": "assets/golden/wav/crit_02.wav",
+      "peakDbfs": -4.8,
+      "channels": 1,
+      "frames": 17280,
+      "seamRatio": null
+    },
+    {
+      "id": "crit",
+      "role": "master",
+      "path": "assets/golden/wav/crit_03.wav",
+      "peakDbfs": -4.8,
+      "channels": 1,
+      "frames": 17280,
+      "seamRatio": null
+    },
+    {
+      "id": "block",
+      "role": "master",
+      "path": "assets/golden/wav/block_01.wav",
+      "peakDbfs": -6,
+      "channels": 1,
+      "frames": 18480,
+      "seamRatio": null
+    },
+    {
+      "id": "block",
+      "role": "master",
+      "path": "assets/golden/wav/block_02.wav",
+      "peakDbfs": -6,
+      "channels": 1,
+      "frames": 18480,
+      "seamRatio": null
+    },
+    {
+      "id": "block",
+      "role": "master",
+      "path": "assets/golden/wav/block_03.wav",
+      "peakDbfs": -6,
+      "channels": 1,
+      "frames": 18480,
+      "seamRatio": null
+    },
+    {
+      "id": "miss",
+      "role": "master",
+      "path": "assets/golden/wav/miss_01.wav",
+      "peakDbfs": -11,
+      "channels": 1,
+      "frames": 15840,
+      "seamRatio": null
+    },
+    {
+      "id": "miss",
+      "role": "master",
+      "path": "assets/golden/wav/miss_02.wav",
+      "peakDbfs": -11,
+      "channels": 1,
+      "frames": 15840,
+      "seamRatio": null
+    },
+    {
+      "id": "miss",
+      "role": "master",
+      "path": "assets/golden/wav/miss_03.wav",
+      "peakDbfs": -11,
+      "channels": 1,
+      "frames": 15840,
+      "seamRatio": null
+    },
+    {
+      "id": "ko",
+      "role": "master",
+      "path": "assets/golden/wav/ko_01.wav",
+      "peakDbfs": -5,
+      "channels": 1,
+      "frames": 42240,
+      "seamRatio": null
+    },
+    {
+      "id": "ko",
+      "role": "master",
+      "path": "assets/golden/wav/ko_02.wav",
+      "peakDbfs": -5,
+      "channels": 1,
+      "frames": 42240,
+      "seamRatio": null
+    },
+    {
+      "id": "ko",
+      "role": "master",
+      "path": "assets/golden/wav/ko_03.wav",
+      "peakDbfs": -5,
+      "channels": 1,
+      "frames": 42240,
+      "seamRatio": null
+    },
+    {
+      "id": "whoosh",
+      "role": "master",
+      "path": "assets/golden/wav/whoosh_01.wav",
+      "peakDbfs": -12,
+      "channels": 1,
+      "frames": 11520,
+      "seamRatio": null
+    },
+    {
+      "id": "whoosh",
+      "role": "master",
+      "path": "assets/golden/wav/whoosh_02.wav",
+      "peakDbfs": -12,
+      "channels": 1,
+      "frames": 11520,
+      "seamRatio": null
+    },
+    {
+      "id": "whoosh",
+      "role": "master",
+      "path": "assets/golden/wav/whoosh_03.wav",
+      "peakDbfs": -12,
+      "channels": 1,
+      "frames": 11520,
+      "seamRatio": null
+    },
+    {
+      "id": "parry",
+      "role": "master",
+      "path": "assets/golden/wav/parry_01.wav",
+      "peakDbfs": -6.5,
+      "channels": 1,
+      "frames": 24480,
+      "seamRatio": null
+    },
+    {
+      "id": "parry",
+      "role": "master",
+      "path": "assets/golden/wav/parry_02.wav",
+      "peakDbfs": -6.5,
+      "channels": 1,
+      "frames": 24480,
+      "seamRatio": null
+    },
+    {
+      "id": "parry",
+      "role": "master",
+      "path": "assets/golden/wav/parry_03.wav",
+      "peakDbfs": -6.5,
+      "channels": 1,
+      "frames": 24480,
+      "seamRatio": null
+    },
+    {
+      "id": "hit_ice",
+      "role": "master",
+      "path": "assets/golden/wav/hit_ice_01.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "hit_ice",
+      "role": "master",
+      "path": "assets/golden/wav/hit_ice_02.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "hit_ice",
+      "role": "master",
+      "path": "assets/golden/wav/hit_ice_03.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "hit_pulse",
+      "role": "master",
+      "path": "assets/golden/wav/hit_pulse_01.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "hit_pulse",
+      "role": "master",
+      "path": "assets/golden/wav/hit_pulse_02.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "hit_pulse",
+      "role": "master",
+      "path": "assets/golden/wav/hit_pulse_03.wav",
+      "peakDbfs": -5.501,
+      "channels": 1,
+      "frames": 13200,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_focus",
+      "role": "master",
+      "path": "assets/golden/wav/ui_focus_01.wav",
+      "peakDbfs": -15,
+      "channels": 1,
+      "frames": 7440,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_focus",
+      "role": "master",
+      "path": "assets/golden/wav/ui_focus_02.wav",
+      "peakDbfs": -15,
+      "channels": 1,
+      "frames": 7440,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_focus",
+      "role": "master",
+      "path": "assets/golden/wav/ui_focus_03.wav",
+      "peakDbfs": -15,
+      "channels": 1,
+      "frames": 7440,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_confirm",
+      "role": "master",
+      "path": "assets/golden/wav/ui_confirm_01.wav",
+      "peakDbfs": -10,
+      "channels": 1,
+      "frames": 20160,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_confirm",
+      "role": "master",
+      "path": "assets/golden/wav/ui_confirm_02.wav",
+      "peakDbfs": -10,
+      "channels": 1,
+      "frames": 20160,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_confirm",
+      "role": "master",
+      "path": "assets/golden/wav/ui_confirm_03.wav",
+      "peakDbfs": -10,
+      "channels": 1,
+      "frames": 20160,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_error",
+      "role": "master",
+      "path": "assets/golden/wav/ui_error_01.wav",
+      "peakDbfs": -11,
+      "channels": 1,
+      "frames": 16800,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_error",
+      "role": "master",
+      "path": "assets/golden/wav/ui_error_02.wav",
+      "peakDbfs": -11,
+      "channels": 1,
+      "frames": 16800,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_error",
+      "role": "master",
+      "path": "assets/golden/wav/ui_error_03.wav",
+      "peakDbfs": -11,
+      "channels": 1,
+      "frames": 16800,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_reward",
+      "role": "master",
+      "path": "assets/golden/wav/ui_reward_01.wav",
+      "peakDbfs": -10,
+      "channels": 1,
+      "frames": 39360,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_reward",
+      "role": "master",
+      "path": "assets/golden/wav/ui_reward_02.wav",
+      "peakDbfs": -10,
+      "channels": 1,
+      "frames": 39360,
+      "seamRatio": null
+    },
+    {
+      "id": "ui_reward",
+      "role": "master",
+      "path": "assets/golden/wav/ui_reward_03.wav",
+      "peakDbfs": -10,
+      "channels": 1,
+      "frames": 39360,
+      "seamRatio": null
+    },
+    {
+      "id": "step_gravel",
+      "role": "master",
+      "path": "assets/golden/wav/step_gravel_01.wav",
+      "peakDbfs": -12,
+      "channels": 1,
+      "frames": 13440,
+      "seamRatio": null
+    },
+    {
+      "id": "step_gravel",
+      "role": "master",
+      "path": "assets/golden/wav/step_gravel_02.wav",
+      "peakDbfs": -12,
+      "channels": 1,
+      "frames": 13440,
+      "seamRatio": null
+    },
+    {
+      "id": "step_gravel",
+      "role": "master",
+      "path": "assets/golden/wav/step_gravel_03.wav",
+      "peakDbfs": -12,
+      "channels": 1,
+      "frames": 13440,
+      "seamRatio": null
+    },
+    {
+      "id": "step_grass",
+      "role": "master",
+      "path": "assets/golden/wav/step_grass_01.wav",
+      "peakDbfs": -14,
+      "channels": 1,
+      "frames": 14400,
+      "seamRatio": null
+    },
+    {
+      "id": "step_grass",
+      "role": "master",
+      "path": "assets/golden/wav/step_grass_02.wav",
+      "peakDbfs": -14,
+      "channels": 1,
+      "frames": 14400,
+      "seamRatio": null
+    },
+    {
+      "id": "step_grass",
+      "role": "master",
+      "path": "assets/golden/wav/step_grass_03.wav",
+      "peakDbfs": -14,
+      "channels": 1,
+      "frames": 14400,
+      "seamRatio": null
+    },
+    {
+      "id": "step_wood",
+      "role": "master",
+      "path": "assets/golden/wav/step_wood_01.wav",
+      "peakDbfs": -13,
+      "channels": 1,
+      "frames": 13920,
+      "seamRatio": null
+    },
+    {
+      "id": "step_wood",
+      "role": "master",
+      "path": "assets/golden/wav/step_wood_02.wav",
+      "peakDbfs": -13,
+      "channels": 1,
+      "frames": 13920,
+      "seamRatio": null
+    },
+    {
+      "id": "step_wood",
+      "role": "master",
+      "path": "assets/golden/wav/step_wood_03.wav",
+      "peakDbfs": -13,
+      "channels": 1,
+      "frames": 13920,
+      "seamRatio": null
+    },
+    {
+      "id": "landing",
+      "role": "master",
+      "path": "assets/golden/wav/landing_01.wav",
+      "peakDbfs": -7.5,
+      "channels": 1,
+      "frames": 24960,
+      "seamRatio": null
+    },
+    {
+      "id": "landing",
+      "role": "master",
+      "path": "assets/golden/wav/landing_02.wav",
+      "peakDbfs": -7.5,
+      "channels": 1,
+      "frames": 24960,
+      "seamRatio": null
+    },
+    {
+      "id": "landing",
+      "role": "master",
+      "path": "assets/golden/wav/landing_03.wav",
+      "peakDbfs": -7.5,
+      "channels": 1,
+      "frames": 24960,
+      "seamRatio": null
+    },
+    {
+      "id": "ambience_forest",
+      "role": "master",
+      "path": "assets/golden/wav/ambience_forest_01.wav",
+      "peakDbfs": -18.001,
+      "channels": 1,
+      "frames": 288000,
+      "seamRatio": 0.2676
+    },
+    {
+      "id": "ambience_forest",
+      "role": "master",
+      "path": "assets/golden/wav/ambience_forest_02.wav",
+      "peakDbfs": -18.001,
+      "channels": 1,
+      "frames": 288000,
+      "seamRatio": 0.2028
+    },
+    {
+      "id": "ambience_forest",
+      "role": "master",
+      "path": "assets/golden/wav/ambience_forest_03.wav",
+      "peakDbfs": -18.001,
+      "channels": 1,
+      "frames": 288000,
+      "seamRatio": 0.0322
+    },
+    {
+      "role": "preview",
+      "path": "assets/golden/preview/showcase.wav",
+      "peakDbfs": -4,
+      "channels": 1,
+      "frames": 1020960,
+      "seamRatio": null
+    }
+  ],
+  "counts": {
+    "masters": 57,
+    "previews": 1,
+    "cues": 19
+  }
+}

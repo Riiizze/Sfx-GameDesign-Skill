@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "project": "Hybrid Foley Lab | trail and equipment",
+  "sources": {
+    "gravel": {
+      "file": "sources/gravel.wav",
+      "sha256": "fa72c9364f4f5c7387f8070773e3cc7d33300ef6079144bb2c0e9cce71dfa471",
+      "kind": "original_synthetic",
+      "credit": "Game SFX Design Hybrid Foley demo",
+      "origin": "Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+      "license": "Original demo fixture; reuse and modification allowed, including game use.",
+      "permissions": {
+        "modify": true,
+        "distributeRendered": true,
+        "redistributeRaw": true
+      }
+    },
+    "board": {
+      "file": "sources/board.wav",
+      "sha256": "0c8b3ee0a04f86c0bc6f02e224ae95c01dae6519f4d40474be1fc171049b8668",
+      "kind": "original_synthetic",
+      "credit": "Game SFX Design Hybrid Foley demo",
+      "origin": "Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+      "license": "Original demo fixture; reuse and modification allowed, including game use.",
+      "permissions": {
+        "modify": true,
+        "distributeRendered": true,
+        "redistributeRaw": true
+      }
+    },
+    "cloth": {
+      "file": "sources/cloth.wav",
+      "sha256": "826824a5343c2a218ef0da5dfcecd6a72f4c3f465c2b614dd1286119cbfa92ec",
+      "kind": "original_synthetic",
+      "credit": "Game SFX Design Hybrid Foley demo",
+      "origin": "Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+      "license": "Original demo fixture; reuse and modification allowed, including game use.",
+      "permissions": {
+        "modify": true,
+        "distributeRendered": true,
+        "redistributeRaw": true
+      }
+    }
+  },
+  "cues": [
+    {
+      "id": "trail_step",
+      "event": {
+        "phase": "gesture",
+        "trigger": "animation_marker",
+        "marker": "FootContact",
+        "emitter": "ground",
+        "priority": "secondary"
+      },
+      "durationMs": 380,
+      "mixGainDb": -10,
+      "layers": [
+        {
+          "id": "surface",
+          "role": "texture",
+          "sample": {
+            "id": "gravel",
+            "fromMs": 24,
+            "lengthMs": 260,
+            "cents": 0
+          },
+          "gainDb": 2,
+          "pitchJitterCents": 48,
+          "offsetMs": 0,
+          "fadeInMs": 1,
+          "fadeOutMs": 25,
+          "highpassHz": 116,
+          "lowpassHz": 6600
+        },
+        {
+          "id": "sole",
+          "role": "weight",
+          "synth": {
+            "voice": "thud",
+            "freqHz": 149,
+            "lengthMs": 114
+          },
+          "gainDb": -4,
+          "pitchJitterCents": 62,
+          "offsetMs": 3,
+          "delayJitterMs": 1,
+          "fadeOutMs": 20,
+          "highpassHz": 78,
+          "lowpassHz": 1880
+        },
+        {
+          "id": "jacket",
+          "role": "tail",
+          "sample": {
+            "id": "cloth",
+            "fromMs": 42,
+            "lengthMs": 198,
+            "cents": 55
+          },
+          "gainDb": -13,
+          "pitchJitterCents": 39,
+          "offsetMs": 76,
+          "delayJitterMs": 4,
+          "fadeInMs": 12,
+          "fadeOutMs": 37,
+          "highpassHz": 310,
+          "lowpassHz": 4400
+        }
+      ]
+    },
+    {
+      "id": "gear_latch",
+      "event": {
+        "phase": "feedback",
+        "trigger": "game_event",
+        "emitter": "source",
+        "priority": "secondary"
+      },
+      "durationMs": 300,
+      "mixGainDb": -9,
+      "layers": [
+        {
+          "id": "closing",
+          "role": "contact",
+          "sample": {
+            "id": "board",
+            "fromMs": 25,
+            "lengthMs": 69,
+            "cents": 75
+          },
+          "gainDb": 1,
+          "pitchJitterCents": 57,
+          "offsetMs": 0,
+          "fadeInMs": 0.6,
+          "fadeOutMs": 10,
+          "highpassHz": 510,
+          "lowpassHz": 4900
+        },
+        {
+          "id": "mechanism",
+          "role": "weight",
+          "synth": {
+            "voice": "thud",
+            "freqHz": 406,
+            "lengthMs": 92
+          },
+          "gainDb": -0.9,
+          "pitchJitterCents": 41,
+          "offsetMs": 5,
+          "delayJitterMs": 4,
+          "fadeOutMs": 18,
+          "highpassHz": 148,
+          "lowpassHz": 4100
+        },
+        {
+          "id": "strap",
+          "role": "texture",
+          "sample": {
+            "id": "cloth",
+            "fromMs": 92,
+            "lengthMs": 161,
+            "cents": -73
+          },
+          "gainDb": -2,
+          "pitchJitterCents": 45,
+          "offsetMs": 29,
+          "delayJitterMs": 7,
+          "fadeInMs": 16,
+          "fadeOutMs": 27,
+          "highpassHz": 488,
+          "lowpassHz": 4700
+        }
+      ]
+    }
+  ]
+}

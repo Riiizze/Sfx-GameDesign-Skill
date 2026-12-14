@@ -1,0 +1,12 @@
+; Standalone runtime regression, not an existing game.
+config_version=5
+
+[application]
+config/name="Signal Yard v2.5"
+run/main_scene="res://runtime-v25.tscn"
+
+[audio]
+driver/mix_rate=48000
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

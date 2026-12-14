@@ -1,0 +1,87 @@
+{
+  "reviewLogVersion": 1,
+  "clock": "Synthetic production scene; zero is the start of action.wav",
+  "events": [
+    {
+      "kind": "marker",
+      "sourceId": "demo",
+      "castId": "a1",
+      "atMs": 250,
+      "marker": "Swing"
+    },
+    {
+      "kind": "result",
+      "sourceId": "demo",
+      "castId": "a1",
+      "atMs": 490,
+      "authority": "predicted",
+      "targetId": "b",
+      "hitIndex": 0,
+      "outcome": "hit"
+    },
+    {
+      "kind": "result",
+      "sourceId": "demo",
+      "castId": "a1",
+      "atMs": 510,
+      "authority": "confirmed",
+      "targetId": "b",
+      "hitIndex": 0,
+      "outcome": "hit"
+    },
+    {
+      "kind": "result",
+      "sourceId": "demo",
+      "castId": "a1",
+      "atMs": 514,
+      "authority": "confirmed",
+      "targetId": "b",
+      "hitIndex": 0,
+      "outcome": "hit"
+    },
+    {
+      "kind": "marker",
+      "sourceId": "demo",
+      "castId": "a2",
+      "atMs": 1050,
+      "marker": "Swing"
+    },
+    {
+      "kind": "result",
+      "sourceId": "demo",
+      "castId": "a2",
+      "atMs": 1280,
+      "authority": "confirmed",
+      "targetId": "b",
+      "hitIndex": 0,
+      "outcome": "block"
+    },
+    {
+      "kind": "marker",
+      "sourceId": "demo",
+      "castId": "a3",
+      "atMs": 1780,
+      "marker": "Swing"
+    },
+    {
+      "kind": "result",
+      "sourceId": "demo",
+      "castId": "a3",
+      "atMs": 2040,
+      "authority": "confirmed",
+      "targetId": "b",
+      "hitIndex": 0,
+      "outcome": "crit"
+    },
+    {
+      "kind": "result",
+      "sourceId": "demo",
+      "castId": "a3",
+      "atMs": 2150,
+      "authority": "confirmed",
+      "targetId": "c",
+      "hitIndex": 1,
+      "outcome": "hit"
+    }
+  ]
+}

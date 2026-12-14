@@ -1,0 +1,91 @@
+{
+  "scope": "offline PCM capture and mono/narrow-band model, not a listening study or device recording",
+  "host": {
+    "os": "linux",
+    "arch": "x64",
+    "node": "v24.24.0"
+  },
+  "settings": {
+    "sampleRate": 48000,
+    "windowMs": 100,
+    "profiles": {
+      "headphone": {
+        "width": 0.8,
+        "maxVoices": 7,
+        "ambience": 0.095,
+        "music": 0.053,
+        "dbDuck": -5,
+        "shortenMs": 335
+      },
+      "small": {
+        "width": 0,
+        "maxVoices": 5,
+        "ambience": 0.075,
+        "music": 0.04,
+        "dbDuck": -7,
+        "shortenMs": 215
+      }
+    }
+  },
+  "notMeasured": [
+    "listener recognition",
+    "headphone/device playback",
+    "true peak",
+    "engine/network performance"
+  ],
+  "scenes": [
+    {
+      "key": "block",
+      "preset": "small",
+      "A": {
+        "mixPeakDbfs": -9.719,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "block",
+            "startMs": 395,
+            "variant": 1,
+            "textFallback": "Block",
+            "monoMarginDb": 0.458,
+            "narrowBandMarginDb": 3.183
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -11.347,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 4,
+        "labels": [
+          {
+            "id": "block",
+            "startMs": 395,
+            "variant": 1,
+            "textFallback": "Block",
+            "monoMarginDb": 7.855,
+            "narrowBandMarginDb": 10.809
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "block",
+          "delta": 7.397,
+          "deltaNarrow": 7.626
+        }
+      ],
+      "hashes": {
+        "block-small-A-mix.wav": "d1b89bd658710044f4f234c8c8203342565c4bed03bdccc6c8bde80e4d8e8615",
+        "block-small-A-mono.wav": "c61eb060e8f4a9e4cf1b48ab5f4168bc8a1df2ffc12db7184553bb5fe8623368",
+        "block-small-B-mix.wav": "8c6165a0828486834249e597d26c1fe10a377ae63eac824ba5d41302826da96a",
+        "block-small-B-mono.wav": "444e39ef21f7ba5e881df65bb676f10c0d66a364b1b8b6b2cb1e048a00cba274",
+        "block-small-B-core.wav": "da024210e0e176b14236e52f92afbcea4cee0185035450592cce3e1a64e15761",
+        "block-small-B-music.wav": "12d0f3fa476d8b7db44bf305a14f74643e5d19e4789c5af769cdb5863b47bdaa",
+        "block-small-B-ambience.wav": "264847dbd2afcdc71038c5f65ce0109eb710e8c6bd8a41707bb06b9f91fdf1bc",
+        "block-small-B-world.wav": "89853256d5bd6808a97ed6509e035d8d7992f4e7a5ae66015dd51e3e47dcdd9e"
+      }
+    }
+  ]
+}

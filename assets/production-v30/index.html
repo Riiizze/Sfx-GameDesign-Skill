@@ -1,0 +1,13 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game SFX Design · Tiga demo v3</title>
+<style>
+:root{color-scheme:dark;background:#10131b;color:#eff3fd;font:1rem/1.55 system-ui, sans-serif}body{max-width:670px;margin:auto;padding:24px}header p{color:#c5d1e8}article{margin:18px 0;padding:16px;border:1px solid #53617d;border-radius:12px;background:#1a2232}audio{width:100%;min-height:48px}h1,h2{line-height:1.18}h2{font-size:1.16em}a{color:#a8dcff}a:focus-visible{outline:3px solid #ffd875}
+</style>
+<header><h1>Tiga demo SFX v3.0</h1><p>Dengarkan di volume nyaman. Ini render mono offline; kejernihan pada HP dan hasil uji buta belum diukur. Gunakan log untuk melihat bunyi mana yang diputar, ditahan, atau dibuang.</p></header>
+<main>
+<article><h2>Action · Arena Ember</h2><p>Bedakan hit, block, dan crit dengan ambience tetap berjalan. Percikan visual dan prediksi yang belum dikonfirmasi tidak memicu impact.</p><audio aria-label="Demo action" controls preload="none" src="renders/action.wav"></audio><p><a href="renders/action.json">Cue sheet, event trace, dan metrik PCM action</a> · <a href="renders/action.review-log.json">Log siap impor ke Review Studio</a></p></article>
+<article><h2>Puzzle · Rumah Kaca</h2><p>Fokus, penolakan, lalu pita konfirmasi dan reward. Konfirmasi yang dikirim ulang tidak menumpuk.</p><audio aria-label="Demo puzzle" controls preload="none" src="renders/puzzle.wav"></audio><p><a href="renders/puzzle.json">Cue sheet, event trace, dan metrik PCM puzzle</a></p></article>
+<article><h2>Exploration · Jalur Stasiun</h2><p>Rumput → kerikil → mendarat → kayu, dengan ambience pelan di belakang.</p><audio aria-label="Demo exploration" controls preload="none" src="renders/exploration.wav"></audio><p><a href="renders/exploration.json">Cue sheet, event trace, dan metrik PCM exploration</a></p></article>
+</main>
+<script>const clips=[...document.querySelectorAll('audio')];for(const a of clips)a.addEventListener('play',()=>clips.filter(b=>a!==b).forEach(b=>b.pause()));</script>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Studio · Game SFX Design</title><style>@@STYLE@@
+.timeline{position:relative}.legend{color:var(--sub);font-size:.9rem}video{aspect-ratio:16/9;object-fit:contain}.violet{color:#edbfff}.green{color:var(--mint)}.amber{color:var(--warm)}.small{font-size:.9rem}.global{width:min(12rem,100%)}
+</style><main>
+<header><p class="eyebrow">GAME SFX DESIGN / FRAME + WAVEFORM</p><h1>VFX → SFX<br>Review Studio</h1>
+<p class="sub">Bandingkan dua rancangan tanpa mengunggah file. Gambar, bunyi, dan hasil gameplay disimpan sebagai bukti yang berbeda.</p></header>
+<section><h2>Capture & log</h2><div class="row"><button id="demo" class="major">Buka demo duel A/B</button>
+<label>Log event JSON<input id="log" type="file" accept=".json"></label><output id="status" aria-live="polite"></output></div>
+<p class="legend"><span class="violet">Ungu: cue sheet</span> · <span class="green">Hijau: hasil konfirmasi</span> · <span class="amber">Ambar: frame yang kamu tandai</span> · Garis putih: playhead.</p>
+<div class="controls"><label>Posisi umum (ms)<input type="number" id="ms" min="0" max="39000" step="0.01" value="0"></label>
+<label>Scrub<input type="range" id="cursor" min="0" max="1600" step="1" value="0"></label>
+<label>Kecepatan preview<select id="rate"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+<label>Ambang onset dBFS<input id="threshold" type="number" min="-80" max="-6" value="-36"></label></div>
+<p class="sub">Seek dua video bersama. Saat diputar hanya lane pilihan yang berbunyi; ganti A/B untuk mengulang pada posisi yang sama. Kecepatan preview tidak mengubah waktu file. Semua bulatan marker disesuaikan dengan offset yang kamu isi, bukan sinkronisasi otomatis.</p>
+<div class="row"><button id="aPlay">Putar A</button><button id="bPlay">Putar B</button><button id="pause">Jeda</button><button id="rewind">Ke awal</button></div></section>
+<div id="lanes" class="grid"></div>
+<section><h2>Timing sheet & perbandingan</h2>
+<p class="sub">Kandidat bunyi dicari dari −25 hingga +240 ms terhadap hasil sah, RMS 2 ms. Pilih ambang sebelum membandingkan. Jika dua hasil berbagi satu bunyi, atau ada beberapa kandidat, statusnya ambigu. Bunyi tak terasosiasi bukan otomatis hit palsu.</p>
+<div id="result" class="pane"></div><div class="row"><button id="save" class="major">Ekspor laporan JSON</button><button id="csv">Ekspor timing CSV</button></div>
+<p class="sub">Offset file bukan delay speaker. Delay perangkat: tidak diukur (butuh capture referensi alat/perangkat nyata).</p></section>
+<template id="lane"><section>
+<h2></h2><div class="controls"><label>Video lokal<input class="video" type="file" accept="video/*"></label>
+<label>Capture audio alternatif<input class="sidecar" type="file" accept="audio/*,.wav"></label>
+<label>Cue sheet JSON<input class="sheet" type="file" accept=".json"></label>
+<label>Video mulai di (ms)<input class="vOffset" type="number" value="0" min="-30000" max="30000" step="0.01"></label>
+<label>Audio mulai di (ms)<input class="aOffset" type="number" value="0" min="-30000" max="30000" step="0.01"></label>
+<label>Awal clip rencana (ms)<input class="designOffset" type="number" value="0" min="-30000" max="30000" step="0.01"></label>
+<label>Speed capture untuk rencana<select class="designRate"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+<label>Beat yang ditandai<select class="beat"><option>Wind-up</option><option>Release</option><option>Contact</option><option>Decay</option></select></label>
+</div>
+<video playsinline preload="metadata" aria-label="Video capture"></video>
+<output class="frame" aria-live="off"></output>
+<canvas width="700" height="102" aria-label="Waveform dan marker, gunakan scrub di atas untuk navigasi dengan keyboard"></canvas>
+<div class="row"><button class="mark">Tandai frame</button><button class="clear">Hapus tanda</button></div>
+<output class="state" aria-live="polite"></output><p class="legend marks"></p></section></template>
+<script id="data" type="application/json">@@DATA@@</script><script>
+'use strict';
+@@CODE@@
+const $=s=>document.getElementById(s), n=s=>Number(s.value), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const demo=JSON.parse($('data').textContent);
+let audioCtx, cursor=0, log=null, logBasis=null, playing=null, duration=1600;
+const lanes=['A','B'].map(key=>{
+ const node=$('lane').content.firstElementChild.cloneNode(true);
+ $('lanes').append(node);node.querySelector('h2').textContent='Rancangan '+key;
+ const q=x=>node.querySelector(x);
+ const v=q('video');
+ const s={key,node,q,v,url:null,vid:null,side:null,pcm:null,rate:0,plan:[],markers:[],intervals:[],frame:null,token:0};
+ if(v.requestVideoFrameCallback){
+  let prev=null;
+  const loop=(_,meta)=>{
+    if(s.vid&&v.readyState>=2){s.frame={ms:meta.mediaTime*1000,deltaMs:prev!=null&&meta.mediaTime>prev?(meta.mediaTime-prev)*1000:null};
+      prev=meta.mediaTime; q('.frame').textContent='Frame ditampilkan: '+s.frame.ms.toFixed(2)+' ms waktu video';}
+    v.requestVideoFrameCallback(loop);
+  };
+  v.requestVideoFrameCallback(loop);
+ }
+ v.ontimeupdate=()=>{if(playing===s){setCursor(v.currentTime*1000+safe(q('.vOffset')),false);}};
+ v.onended=()=>{if(playing===s)playing=null;};
+ v.onloadedmetadata=()=>{if(s.vid&&(!Number.isFinite(v.duration)||v.duration>30.1)){
+  v.pause();v.removeAttribute('src');v.load();s.vid=null;q('.state').textContent='Tolak klip >30 detik.';}refresh();};
+ v.onerror=()=>{if(s.vid)q('.state').textContent='Codec video tidak didukung. Gunakan MP4 H.264 yang bisa dibuka browser.';};
+ q('.video').onchange=()=>{const f=q('.video').files[0];if(f)setVideo(s,f);};
+ q('.sidecar').onchange=()=>{const f=q('.sidecar').files[0];s.side=f||null;decode(s);};
+ q('.sheet').onchange=async()=>{try{s.plan=planned(await readJson(q('.sheet').files[0]));refresh();q('.state').textContent='Cue sheet terbaca.';}catch(e){q('.state').textContent=e.message;}};
+ for(const selector of ['.vOffset','.aOffset','.designOffset','.designRate'])q(selector).onchange=()=>{pause();refresh();seekAll();};
+ q('.mark').onclick=()=>{
+  const pos=v.currentTime*1000, observed=v.paused&&!v.seeking&&s.frame!=null&&Math.abs(s.frame.ms-pos)<=60;
+  if(!s.vid||v.readyState<2||!v.paused||v.seeking){q('.state').textContent='Jeda dan tunggu frame siap sebelum menandai.';return;}
+  s.markers.push({label:q('.beat').value,localMs:observed?s.frame.ms:pos,kind:observed?'viewer-marked-presented-frame':'viewer-estimated-playhead'});
+  refresh();
+ };
+ q('.clear').onclick=()=>{s.markers=[];refresh();};
+ return s;
+});
+function safe(e){return clamp(n(e)||0,-30000,30000);}
+function pause(){playing=null;for(const s of lanes)s.v.pause();}
+function seekOne(s){
+ const at=(cursor-safe(s.q('.vOffset')))/1000;
+ if(s.v.readyState>=1&&Number.isFinite(s.v.duration))s.v.currentTime=clamp(at,0,s.v.duration);
+}
+function seekAll(){lanes.forEach(seekOne);}
+function setCursor(ms,seek){
+ cursor=clamp(ms,0,duration);$('ms').value=cursor.toFixed(2);$('cursor').value=cursor;
+ if(seek)seekAll();
+ lanes.forEach(paint);
+}
+$('ms').onchange=()=>{pause();setCursor(n($('ms'))||0,true);};
+$('cursor').oninput=()=>{pause();setCursor(n($('cursor')),true);};
+$('threshold').onchange=refresh;
+$('rate').onchange=()=>{for(const s of lanes)s.v.playbackRate=n($('rate'));};
+$('pause').onclick=pause;$('rewind').onclick=()=>{pause();setCursor(0,true);};
+async function play(s){pause();if(!s.vid)return;seekOne(s);s.v.playbackRate=n($('rate'));playing=s;
+ try{await s.v.play();}catch(e){s.q('.state').textContent=e.message;playing=null;}}
+$('aPlay').onclick=()=>play(lanes[0]);$('bPlay').onclick=()=>play(lanes[1]);
+async function readJson(f){
+ if(!f||f.size>3*1024*1024)throw Error('Pilih JSON lokal maks. 3 MiB.');
+ return JSON.parse((await f.text()).replace(/^\uFEFF/,''));
+}
+function setVideo(s,file){
+ if(file.size>96*1024*1024){s.q('.state').textContent='Pilih klip maks. 96 MiB.';return;}
+ pause(); if(s.url)URL.revokeObjectURL(s.url);
+ s.url=URL.createObjectURL(file);s.vid=file; s.frame=null;s.markers=[];s.v.src=s.url;
+ decode(s);
+}
+async function decode(s){
+ const f=s.side||s.vid, token=++s.token;s.pcm=null;refresh();
+ if(!f)return;
+ if(f.size>96*1024*1024){s.q('.state').textContent='File audio di atas 96 MiB.';return;}
+ try{
+  if(!audioCtx)audioCtx=new OfflineAudioContext(1,48000,48000);
+  const b=await audioCtx.decodeAudioData(await f.arrayBuffer());
+  if(token!==s.token)return;
+  if(b.duration>30.1)throw Error('Capture audio di atas 30 detik.');
+  s.pcm=fold(Array.from({length:b.numberOfChannels},(_,c)=>b.getChannelData(c)),true)[0];s.rate=b.sampleRate;
+  s.q('.state').textContent=(s.side?'Gelombang sidecar':'Gelombang audio tertanam')+' · '+b.duration.toFixed(2)+' detik · mono. Video tetap memutar track bawaannya.';
+  refresh();
+ }catch(e){if(token===s.token)s.q('.state').textContent='Audio tidak bisa dibaca: '+e.message+'. Pilih WAV yang sinkron bila diperlukan.';}
+}
+$('log').onchange=async()=>{
+ try{const raw=await readJson($('log').files[0]), parsed=reviewLog(raw);
+  log=parsed;logBasis=typeof raw.clock==='string'?raw.clock.slice(0,200):'Asal waktu log belum dijelaskan';
+  $('status').textContent=log.kept.length+' hasil sah, '+log.ignored.length+' hasil diabaikan.';refresh();
+ }catch(e){$('status').textContent=e.message;}
+};
+$('demo').hidden=!demo;
+$('demo').onclick=()=>{
+ pause();log=reviewLog(demo.log);logBasis=demo.log.clock;
+ for(const [i,s] of lanes.entries()){
+  s.side=null;s.q('.sidecar').value='';s.plan=planned(demo.sheet);
+  s.q('.vOffset').value=s.q('.aOffset').value=s.q('.designOffset').value=0;s.q('.designRate').value=1;
+  const b=Uint8Array.from(atob(demo.clips[i]),c=>c.charCodeAt(0));
+  setVideo(s,new File([b],'duel-'+s.key+'.mp4',{type:'video/mp4'}));
+ }
+ $('status').textContent='Demo sintetis: satu hasil sah, prediksi dan duplikat disisihkan.';
+ cursor=0;refresh();
+};
+function mappedPlan(s){return s.plan.map(m=>({...m,clipMs:m.atMs,atMs:m.atMs/n(s.q('.designRate'))+safe(s.q('.designOffset'))}));}
+function paint(s){
+ const c=s.q('canvas'), g=c.getContext('2d'), x=t=>t*c.width/duration,h=c.height,w=c.width,offset=safe(s.q('.aOffset'));
+ g.clearRect(0,0,w,h);g.strokeStyle='#34464a';g.beginPath();g.moveTo(0,50);g.lineTo(w,50);g.stroke();
+ if(s.pcm){
+  const step=duration/w;g.beginPath();g.strokeStyle='#7abeb5';
+  for(let j=0;j<w;j++){
+   let low=0,hi=0;
+   const a=Math.max(0,Math.floor((j*step-offset)*s.rate/1000)),b=Math.min(s.pcm.length,Math.ceil(((j+1)*step-offset)*s.rate/1000));
+   for(let i=a;i<b;i+=Math.max(1,Math.floor((b-a)/92))){low=Math.min(low,s.pcm[i]);hi=Math.max(hi,s.pcm[i]);}
+   g.moveTo(j,50-hi*45);g.lineTo(j,50-low*45+.2);
+  }
+  g.stroke();
+ }
+ function lines(ts,color,y,z){g.fillStyle=color;for(const t of ts)g.fillRect(x(t),y,1,z);}
+ lines(mappedPlan(s).map(m=>m.atMs),'#d9a9ff',0,25);
+ lines((log?.runtimeMarkers||[]).map(m=>m.atMs),'#8ac0da',25,20);
+ lines((log?.kept||[]).map(m=>m.atMs),'#86e4bd',0,h);
+ lines(s.markers.map(m=>m.localMs+safe(s.q('.vOffset'))),'#ffcb7d',h-32,32);
+ lines([cursor],'#fff',0,h);
+}
+const getGate=()=>clamp(n($('threshold'))||-36,-80,-6);
+function refresh(){
+ duration=1600;
+ for(const s of lanes){
+  duration=Math.max(duration,...mappedPlan(s).map(m=>m.atMs),Number.isFinite(s.v.duration)?1000*s.v.duration+safe(s.q('.vOffset')):0,
+    s.pcm?1000*s.pcm.length/s.rate+safe(s.q('.aOffset')):0);
+  s.intervals=s.pcm?regions(s.pcm,s.rate,getGate()):[];
+  s.q('.marks').textContent=[...mappedPlan(s).map(m=>m.label+' ~'+m.atMs.toFixed(2)+' ms'),
+     ...s.markers.map(m=>m.label+' '+(m.localMs+safe(s.q('.vOffset'))).toFixed(2)+' ms ('+
+        (m.kind.endsWith('frame')?'frame ditandai':'perkiraan')+')')].join(' · ');
+ }
+ if(log?.kept.length)duration=Math.max(duration,log.kept.at(-1).atMs+240);
+ $('cursor').max=$('ms').max=duration;setCursor(cursor,false);
+ const host=$('result');host.replaceChildren();
+ const d=document.createElement('p');
+ d.textContent=log?'Basis log: '+logBasis+' · '+log.kept.length+' hasil sah · '+log.ignored.length+' diabaikan.':'Belum ada log: onset saja tidak membuktikan hasil gameplay.';
+ host.append(d);
+ const tab=document.createElement('table'),head=tab.createTHead().insertRow();
+ for(const name of ['Rancangan','Event','Waktu log','Onset / Δ file','Penilaian']){
+  const th=document.createElement('th');th.scope='col';th.textContent=name;head.append(th);}
+ let any=false;
+ for(const s of lanes){
+  const r=match(s);
+  for(const m of r?.comparisons.slice(0,500)||[]){
+    any=true;const row=tab.insertRow(),a=m.measuredMs==null?'—':m.measuredMs.toFixed(2)+' / '+m.offsetMs.toFixed(2)+' ms';
+    for(const value of [s.key,m.outcome+' / '+m.castId+':'+m.hitIndex+' / '+m.targetId,m.atMs.toFixed(2)+' ms',a,
+     {'unique-candidate':'Kandidat tunggal','no-candidate':'Tidak terdeteksi','ambiguous':'Ambigu'}[m.verdict]])
+      row.insertCell().textContent=value;
+  }
+  if(r){const p=document.createElement('p');p.className='sub';p.textContent=s.key+': '+r.unassociated.length+' rentang audio tidak terasosiasi.';host.append(p);}
+ }
+ if(any)host.append(tab);
+}
+function match(s){return log&&s.pcm?associate(log.kept,s.intervals,safe(s.q('.aOffset'))):null;}
+function report(){
+ return {reviewReportVersion:1,clockBasis:logBasis,deviceOutputLatencyMs:null,previewPlaybackRate:n($('rate')),
+ method:{capture:'Web Audio decode mono 48k; track/container offsets not inferred; audio/video alignment is author-supplied',
+  gateDbfs:getGate(),rmsWindowMs:2,joinGapMs:20,earlyMs:25,lateMs:240,interpretation:'candidate onset, not semantic evidence or device latency'},
+ log,lanes:lanes.map(s=>({lane:s.key,video:s.vid?.name||null,audio:s.side?.name||null,
+  offsets:{videoMs:safe(s.q('.vOffset')),audioMs:safe(s.q('.aOffset')),evidence:'operator-entered (default zero)'},
+  planClock:{offsetMs:safe(s.q('.designOffset')),constantCaptureRate:n(s.q('.designRate')),basis:'operator-assumption; use log markers on variable-rate captures'},
+  plan:mappedPlan(s),visual:s.markers.map(m=>({...m,atMs:m.localMs+safe(s.q('.vOffset'))})),regions:s.intervals,timing:match(s)}))};
+}
+function download(name,type,raw){const url=URL.createObjectURL(new Blob([raw],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+$('save').onclick=()=>download('review-studio.json','application/json',JSON.stringify(report(),null,2));
+$('csv').onclick=()=>{
+ const rows=[['lane','kind','label','clock_ms','candidate_ms','file_offset_ms','verdict']];
+ for(const s of report().lanes){
+  for(const m of [...s.plan,...s.visual])rows.push([s.lane,m.kind,m.label,m.atMs,'','','']);
+  for(const m of s.timing?.comparisons||[]) rows.push([s.lane,'gameplay-confirmed',m.outcome,m.atMs,m.measuredMs??'',m.offsetMs??'',m.verdict]);
+ }
+ const field=v=>{let s=String(v);if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+ download('timing-sheet.csv','text/csv',rows.map(row=>row.map(field).join(',')).join('\n'));
+};
+refresh();
+</script></main></html>

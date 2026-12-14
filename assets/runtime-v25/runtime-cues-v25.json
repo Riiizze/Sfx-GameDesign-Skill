@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "project": "Signal Yard v2.5",
+  "cues": [
+    {
+      "id": "whoosh",
+      "phase": "gesture",
+      "trigger": "animation_marker",
+      "emitter": "source",
+      "priority": "secondary",
+      "timing": "proposed",
+      "marker": "Swing",
+      "variants": [
+        {
+          "file": "wav/whoosh_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "sha256": "954c7b89584e7a3aa52cc185f49b738d35da5131918bf5c5628fb458b8f10a6e"
+        }
+      ]
+    },
+    {
+      "id": "hit",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "hit",
+      "dedupe": "castId+hitIndex",
+      "variants": [
+        {
+          "file": "wav/hit_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "sha256": "65f4361f452b8c336049682a37cc7b485946fb859926879a11fccf79fff59a4d"
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "phase": "outcome",
+      "trigger": "confirmed_result",
+      "emitter": "target",
+      "priority": "core",
+      "timing": "event",
+      "outcome": "block",
+      "dedupe": "castId+hitIndex",
+      "variants": [
+        {
+          "file": "wav/block_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "sha256": "6dd80eaf61f419a86f4ac8238bc5629b5ea2e95e4a9f1484b12d9e6dedb52b63"
+        },
+        {
+          "file": "wav/block_02.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "sha256": "b4e5099b1f3efc0fab3bff07e8c6521a239a0c42626497061eb3bfbb780da7ac"
+        }
+      ]
+    },
+    {
+      "id": "ui_confirm",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "emitter": "ui",
+      "priority": "core",
+      "timing": "event",
+      "variants": [
+        {
+          "file": "wav/ui_confirm_01.wav",
+          "rights": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice.",
+          "sha256": "897992a3ef468e5fc45875e1b3c9d1be4b0762ab2618bf54c68f926f63759be6"
+        }
+      ]
+    }
+  ],
+  "runtimeFixture": {
+    "endMs": 6300,
+    "assets": {
+      "whoosh": {
+        "file": "wav/whoosh_01.wav",
+        "state": "ready"
+      },
+      "hit": {
+        "file": "wav/hit_01.wav",
+        "state": "ready"
+      },
+      "block": {
+        "file": "wav/block_01.wav",
+        "state": "pending"
+      },
+      "block_fallback": {
+        "file": "wav/block_02.wav",
+        "state": "ready"
+      },
+      "ui_confirm": {
+        "file": "wav/ui_confirm_01.wav",
+        "state": "ready"
+      }
+    },
+    "fallback": {
+      "block": "block_fallback"
+    },
+    "events": [
+      {
+        "atMs": 200,
+        "type": "marker",
+        "name": "Swing",
+        "cast": "A"
+      },
+      {
+        "atMs": 300,
+        "type": "marker",
+        "name": "Swing",
+        "cast": "A"
+      },
+      {
+        "atMs": 520,
+        "type": "result",
+        "name": "hit",
+        "cast": "A",
+        "target": "right",
+        "index": 0,
+        "authority": "prediction"
+      },
+      {
+        "atMs": 600,
+        "type": "marker",
+        "name": "Flash",
+        "cast": "A"
+      },
+      {
+        "atMs": 920,
+        "type": "result",
+        "name": "hit",
+        "cast": "A",
+        "target": "right",
+        "index": 0,
+        "authority": "final"
+      },
+      {
+        "atMs": 950,
+        "type": "result",
+        "name": "hit",
+        "cast": "A",
+        "target": "right",
+        "index": 0,
+        "authority": "final"
+      },
+      {
+        "atMs": 980,
+        "type": "result",
+        "name": "block",
+        "cast": "A",
+        "target": "right",
+        "index": 0,
+        "authority": "final"
+      },
+      {
+        "atMs": 1460,
+        "type": "result",
+        "name": "hit",
+        "cast": "A",
+        "target": "left",
+        "index": 0,
+        "authority": "final"
+      },
+      {
+        "atMs": 1930,
+        "type": "result",
+        "name": "hit",
+        "cast": "A",
+        "target": "left",
+        "index": 1,
+        "authority": "final"
+      },
+      {
+        "atMs": 2460,
+        "type": "result",
+        "name": "block",
+        "cast": "A",
+        "target": "right",
+        "index": 2,
+        "authority": "final"
+      },
+      {
+        "atMs": 2990,
+        "type": "asset_ready",
+        "asset": "block"
+      },
+      {
+        "atMs": 3100,
+        "type": "result",
+        "name": "block",
+        "cast": "A",
+        "target": "right",
+        "index": 2,
+        "authority": "final"
+      },
+      {
+        "atMs": 3500,
+        "type": "mute",
+        "bus": "ui",
+        "value": true
+      },
+      {
+        "atMs": 3600,
+        "type": "feedback",
+        "name": "ui_confirm",
+        "event": "u1"
+      },
+      {
+        "atMs": 3950,
+        "type": "result",
+        "name": "block",
+        "cast": "A",
+        "target": "right",
+        "index": 3,
+        "authority": "final"
+      },
+      {
+        "atMs": 4400,
+        "type": "mute",
+        "bus": "ui",
+        "value": false
+      },
+      {
+        "atMs": 4540,
+        "type": "feedback",
+        "name": "ui_confirm",
+        "event": "u1"
+      },
+      {
+        "atMs": 5060,
+        "type": "feedback",
+        "name": "ui_confirm",
+        "event": "u2"
+      },
+      {
+        "atMs": 5600,
+        "type": "close",
+        "cast": "A"
+      },
+      {
+        "atMs": 5850,
+        "type": "result",
+        "name": "hit",
+        "cast": "A",
+        "target": "left",
+        "index": 4,
+        "authority": "final"
+      }
+    ],
+    "expected": [
+      [
+        200,
+        "whoosh",
+        "whoosh",
+        "left"
+      ],
+      [
+        920,
+        "hit",
+        "hit",
+        "right"
+      ],
+      [
+        1460,
+        "hit",
+        "hit",
+        "left"
+      ],
+      [
+        1930,
+        "hit",
+        "hit",
+        "left"
+      ],
+      [
+        2460,
+        "block",
+        "block_fallback",
+        "right"
+      ],
+      [
+        3950,
+        "block",
+        "block",
+        "right"
+      ],
+      [
+        5060,
+        "ui_confirm",
+        "ui_confirm",
+        "center"
+      ]
+    ],
+    "silent": [
+      [
+        520,
+        190
+      ],
+      [
+        2990,
+        280
+      ],
+      [
+        3600,
+        220
+      ],
+      [
+        4540,
+        300
+      ],
+      [
+        5820,
+        250
+      ]
+    ]
+  }
+}

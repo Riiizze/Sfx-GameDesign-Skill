@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "renderer": "hybrid-forge/2.3.0",
+  "sampleRate": 48000,
+  "encoding": "PCM16 mono",
+  "seed": 2301,
+  "variants": 2,
+  "recipeSha256": "30a426b3bd32b53b6b01ca2fb144aac9e8a3e14cc892bc43086ee9ab8cf0e8e4",
+  "replacements": {
+    "trail_step.surface": "board"
+  },
+  "sources": {
+    "board": {
+      "file": "sources/board.wav",
+      "sha256": "0c8b3ee0a04f86c0bc6f02e224ae95c01dae6519f4d40474be1fc171049b8668",
+      "kind": "original_synthetic",
+      "credit": "Game SFX Design Hybrid Foley demo",
+      "origin": "Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+      "license": "Original demo fixture; reuse and modification allowed, including game use.",
+      "permissions": {
+        "modify": true,
+        "distributeRendered": true,
+        "redistributeRaw": true
+      },
+      "format": {
+        "channels": 1,
+        "bits": 16,
+        "sampleRate": 48000,
+        "frameCount": 19680,
+        "monoLossDb": 0
+      }
+    },
+    "cloth": {
+      "file": "sources/cloth.wav",
+      "sha256": "826824a5343c2a218ef0da5dfcecd6a72f4c3f465c2b614dd1286119cbfa92ec",
+      "kind": "original_synthetic",
+      "credit": "Game SFX Design Hybrid Foley demo",
+      "origin": "Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+      "license": "Original demo fixture; reuse and modification allowed, including game use.",
+      "permissions": {
+        "modify": true,
+        "distributeRendered": true,
+        "redistributeRaw": true
+      },
+      "format": {
+        "channels": 1,
+        "bits": 16,
+        "sampleRate": 32000,
+        "frameCount": 13120,
+        "monoLossDb": 0
+      }
+    }
+  },
+  "takes": [
+    {
+      "id": "trail_step",
+      "variant": 1,
+      "durationFrames": 18240,
+      "mixGainDb": -10,
+      "file": "wav/trail_step_01.wav",
+      "sha256": "45ef4de28d67f05bc991616db4f8da34eddbbae7292e891bc1e0ab8382073289",
+      "peakDbfs": -14.52303,
+      "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.; Original procedural synthesis by this renderer; no external recording.",
+      "stems": {
+        "texture": {
+          "file": "stems/trail_step_01/texture.wav",
+          "sha256": "26aaa6465acf5af8fa7d1c78d2e7550efe628d68794c7beeaca80505a74aee81",
+          "peakDbfs": -15.41375,
+          "rights": [
+            "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording."
+          ]
+        },
+        "weight": {
+          "file": "stems/trail_step_01/weight.wav",
+          "sha256": "25b4e85f90f8b7bd578ae8d161daeac8f231893923438638c9963d53c554917b",
+          "peakDbfs": -22.3885,
+          "rights": [
+            "Original procedural synthesis by this renderer; no external recording."
+          ]
+        },
+        "tail": {
+          "file": "stems/trail_step_01/tail.wav",
+          "sha256": "13ac6c624f1492202de461f66a49a751e77079bbea04bb7d3896db5b239c654e",
+          "peakDbfs": -30.31769,
+          "rights": [
+            "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording."
+          ]
+        }
+      },
+      "layers": [
+        {
+          "id": "surface",
+          "role": "texture",
+          "frameOffset": 0,
+          "frameLength": 12309,
+          "gainDb": 2,
+          "highpassHz": 116,
+          "lowpassHz": 6600,
+          "fadeInFrames": 48,
+          "fadeOutFrames": 1200,
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+          "input": "board",
+          "requestedInput": "gravel",
+          "replace": true,
+          "pin": "0c8b3ee0a04f86c0bc6f02e224ae95c01dae6519f4d40474be1fc171049b8668",
+          "regionFrames": [
+            1152,
+            13632
+          ],
+          "pitchCents": 23.94757
+        },
+        {
+          "id": "sole",
+          "role": "weight",
+          "frameOffset": 156,
+          "frameLength": 5472,
+          "gainDb": -4,
+          "highpassHz": 78,
+          "lowpassHz": 1880,
+          "fadeInFrames": 60,
+          "fadeOutFrames": 960,
+          "rights": "Original procedural synthesis by this renderer; no external recording.",
+          "synth": "thud",
+          "hz": 149,
+          "pitchCents": 22.52338
+        },
+        {
+          "id": "jacket",
+          "role": "tail",
+          "frameOffset": 3762,
+          "frameLength": 9175,
+          "gainDb": -13,
+          "highpassHz": 310,
+          "lowpassHz": 4400,
+          "fadeInFrames": 576,
+          "fadeOutFrames": 1776,
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+          "input": "cloth",
+          "requestedInput": "cloth",
+          "replace": false,
+          "pin": "826824a5343c2a218ef0da5dfcecd6a72f4c3f465c2b614dd1286119cbfa92ec",
+          "regionFrames": [
+            1344,
+            7680
+          ],
+          "pitchCents": 61.00993
+        }
+      ]
+    },
+    {
+      "id": "trail_step",
+      "variant": 2,
+      "durationFrames": 18240,
+      "mixGainDb": -10,
+      "file": "wav/trail_step_02.wav",
+      "sha256": "5276ae407dfe6a64298af5ec92af81a33def5755e2c6928e814bf4c231f10ae1",
+      "peakDbfs": -15.27572,
+      "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.; Original procedural synthesis by this renderer; no external recording.",
+      "stems": {
+        "texture": {
+          "file": "stems/trail_step_02/texture.wav",
+          "sha256": "76509c70ae635eca4229dfe076d23537502277b17b82e3fbb7d352c3836a5d67",
+          "peakDbfs": -15.37009,
+          "rights": [
+            "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording."
+          ]
+        },
+        "weight": {
+          "file": "stems/trail_step_02/weight.wav",
+          "sha256": "8fc1acd30f618ecc6d573e282dc08031b7ab8a6342cb5a2b01c1c83aa711d211",
+          "peakDbfs": -22.92839,
+          "rights": [
+            "Original procedural synthesis by this renderer; no external recording."
+          ]
+        },
+        "tail": {
+          "file": "stems/trail_step_02/tail.wav",
+          "sha256": "59c65030f2a36d04c489d03f6fc201362ed2ab6c444d2e17ae8bdc635e5795c2",
+          "peakDbfs": -30.103,
+          "rights": [
+            "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording."
+          ]
+        }
+      },
+      "layers": [
+        {
+          "id": "surface",
+          "role": "texture",
+          "frameOffset": 0,
+          "frameLength": 12183,
+          "gainDb": 2,
+          "highpassHz": 116,
+          "lowpassHz": 6600,
+          "fadeInFrames": 48,
+          "fadeOutFrames": 1200,
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+          "input": "board",
+          "requestedInput": "gravel",
+          "replace": true,
+          "pin": "0c8b3ee0a04f86c0bc6f02e224ae95c01dae6519f4d40474be1fc171049b8668",
+          "regionFrames": [
+            1152,
+            13632
+          ],
+          "pitchCents": 41.74474
+        },
+        {
+          "id": "sole",
+          "role": "weight",
+          "frameOffset": 160,
+          "frameLength": 5472,
+          "gainDb": -4,
+          "highpassHz": 78,
+          "lowpassHz": 1880,
+          "fadeInFrames": 60,
+          "fadeOutFrames": 960,
+          "rights": "Original procedural synthesis by this renderer; no external recording.",
+          "synth": "thud",
+          "hz": 149,
+          "pitchCents": -49.61152
+        },
+        {
+          "id": "jacket",
+          "role": "tail",
+          "frameOffset": 3834,
+          "frameLength": 9379,
+          "gainDb": -13,
+          "highpassHz": 310,
+          "lowpassHz": 4400,
+          "fadeInFrames": 576,
+          "fadeOutFrames": 1776,
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+          "input": "cloth",
+          "requestedInput": "cloth",
+          "replace": false,
+          "pin": "826824a5343c2a218ef0da5dfcecd6a72f4c3f465c2b614dd1286119cbfa92ec",
+          "regionFrames": [
+            1344,
+            7680
+          ],
+          "pitchCents": 22.95927
+        }
+      ]
+    },
+    {
+      "id": "gear_latch",
+      "variant": 1,
+      "durationFrames": 14400,
+      "mixGainDb": -9,
+      "file": "wav/gear_latch_01.wav",
+      "sha256": "d5bce8d032a4329179318780665253321fcf242887bccf539166b779757ab96e",
+      "peakDbfs": -13.03422,
+      "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.; Original procedural synthesis by this renderer; no external recording.",
+      "stems": {
+        "contact": {
+          "file": "stems/gear_latch_01/contact.wav",
+          "sha256": "e342ba2da53ed7e1a085153223edb9bec7a75555705761696d13509751ba2895",
+          "peakDbfs": -23.03676,
+          "rights": [
+            "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording."
+          ]
+        },
+        "weight": {
+          "file": "stems/gear_latch_01/weight.wav",
+          "sha256": "d208385abea1303d9a09f392ae802a898880804aa5163cc8a7d76291e8ff6367",
+          "peakDbfs": -14.60952,
+          "rights": [
+            "Original procedural synthesis by this renderer; no external recording."
+          ]
+        },
+        "texture": {
+          "file": "stems/gear_latch_01/texture.wav",
+          "sha256": "548d9cefe4622da1eb612c37de94dc01caa034711ecf59d8ccc2a16477bff055",
+          "peakDbfs": -17.93549,
+          "rights": [
+            "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording."
+          ]
+        }
+      },
+      "layers": [
+        {
+          "id": "closing",
+          "role": "contact",
+          "frameOffset": 0,
+          "frameLength": 3207,
+          "gainDb": 1,
+          "highpassHz": 510,
+          "lowpassHz": 4900,
+          "fadeInFrames": 29,
+          "fadeOutFrames": 480,
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+          "input": "board",
+          "requestedInput": "board",
+          "replace": false,
+          "pin": "0c8b3ee0a04f86c0bc6f02e224ae95c01dae6519f4d40474be1fc171049b8668",
+          "regionFrames": [
+            1200,
+            4512
+          ],
+          "pitchCents": 55.7416
+        },
+        {
+          "id": "mechanism",
+          "role": "weight",
+          "frameOffset": 254,
+          "frameLength": 4416,
+          "gainDb": -0.9,
+          "highpassHz": 148,
+          "lowpassHz": 4100,
+          "fadeInFrames": 60,
+          "fadeOutFrames": 864,
+          "rights": "Original procedural synthesis by this renderer; no external recording.",
+          "synth": "thud",
+          "hz": 406,
+          "pitchCents": -23.11858
+        },
+        {
+          "id": "strap",
+          "role": "texture",
+          "frameOffset": 1397,
+          "frameLength": 8151,
+          "gainDb": -2,
+          "highpassHz": 488,
+          "lowpassHz": 4700,
+          "fadeInFrames": 768,
+          "fadeOutFrames": 1296,
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+          "input": "cloth",
+          "requestedInput": "cloth",
+          "replace": false,
+          "pin": "826824a5343c2a218ef0da5dfcecd6a72f4c3f465c2b614dd1286119cbfa92ec",
+          "regionFrames": [
+            2944,
+            8096
+          ],
+          "pitchCents": -92.22728
+        }
+      ]
+    },
+    {
+      "id": "gear_latch",
+      "variant": 2,
+      "durationFrames": 14400,
+      "mixGainDb": -9,
+      "file": "wav/gear_latch_02.wav",
+      "sha256": "b309bf933778e980bf90d5acfea26191dc51e8e256a9db65cd68ae5677002f3a",
+      "peakDbfs": -12.80777,
+      "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.; Original procedural synthesis by this renderer; no external recording.",
+      "stems": {
+        "contact": {
+          "file": "stems/gear_latch_02/contact.wav",
+          "sha256": "380995b86c6c9b5a1e6e6e31ec409a483154e5635894767f082e7f685d17e4d6",
+          "peakDbfs": -22.90244,
+          "rights": [
+            "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording."
+          ]
+        },
+        "weight": {
+          "file": "stems/gear_latch_02/weight.wav",
+          "sha256": "eafe6b9abaa0edb7e4706d7e372eaa6e3b2a596cc16dc46a77b94e3385a82322",
+          "peakDbfs": -14.64952,
+          "rights": [
+            "Original procedural synthesis by this renderer; no external recording."
+          ]
+        },
+        "texture": {
+          "file": "stems/gear_latch_02/texture.wav",
+          "sha256": "30caca563c7e56dddc8db80cef5c8dc997b05ef20d9dac4bac20cd6538db5791",
+          "peakDbfs": -18.07878,
+          "rights": [
+            "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording."
+          ]
+        }
+      },
+      "layers": [
+        {
+          "id": "closing",
+          "role": "contact",
+          "frameOffset": 0,
+          "frameLength": 3136,
+          "gainDb": 1,
+          "highpassHz": 510,
+          "lowpassHz": 4900,
+          "fadeInFrames": 29,
+          "fadeOutFrames": 480,
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+          "input": "board",
+          "requestedInput": "board",
+          "replace": false,
+          "pin": "0c8b3ee0a04f86c0bc6f02e224ae95c01dae6519f4d40474be1fc171049b8668",
+          "regionFrames": [
+            1200,
+            4512
+          ],
+          "pitchCents": 94.46724
+        },
+        {
+          "id": "mechanism",
+          "role": "weight",
+          "frameOffset": 299,
+          "frameLength": 4416,
+          "gainDb": -0.9,
+          "highpassHz": 148,
+          "lowpassHz": 4100,
+          "fadeInFrames": 60,
+          "fadeOutFrames": 864,
+          "rights": "Original procedural synthesis by this renderer; no external recording.",
+          "synth": "thud",
+          "hz": 406,
+          "pitchCents": 39.62987
+        },
+        {
+          "id": "strap",
+          "role": "texture",
+          "frameOffset": 1636,
+          "frameLength": 8084,
+          "gainDb": -2,
+          "highpassHz": 488,
+          "lowpassHz": 4700,
+          "fadeInFrames": 768,
+          "fadeOutFrames": 1296,
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.",
+          "input": "cloth",
+          "requestedInput": "cloth",
+          "replace": false,
+          "pin": "826824a5343c2a218ef0da5dfcecd6a72f4c3f465c2b614dd1286119cbfa92ec",
+          "regionFrames": [
+            2944,
+            8096
+          ],
+          "pitchCents": -78.06203
+        }
+      ]
+    }
+  ],
+  "rightsScope": "Metadata is an operator assertion, not an independent license verification. Raw recordings are never copied."
+}

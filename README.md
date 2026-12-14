@@ -1,23 +1,23 @@
-# Game SFX Design v2.0.0
+# Game SFX Design v3.0.0
 
-Skill lintas engine untuk merancang, membuat, dan menguji efek suara game: combat, sinkronisasi VFX, UI, foley, ambience, dan spatial mix.
+Skill lintas genre dan engine untuk merancang, membuat, menyinkronkan, dan menguji efek suara gameplay. [SKILL.md](SKILL.md) adalah entry point di akar repo.
 
-- [SKILL.md](SKILL.md): panduan utama dan referensi.
-- [Prioritas SFX & sumber aset legal](references/priority-sfx-sources.md): hierarki cue game umum (Tier 1–3), perbandingan lisensi pustaka gratis/CC0, generator prosedural, dan referensi studi.
-- [Audition Lab](Game-SFX-Audition-Lab.html): unduh lalu buka secara lokal untuk A/B, mono, dan uji buta.
-- [Contoh dan verifikasi](references/verification.md): berisi batas pengujian dan langkah untuk mengulang tes.
-- [WAV asli hasil sintesis dan cue sheet](assets/golden/): 19 jenis cue, tiga varian per jenis.
+## Update lewat Git
 
-## Pasang atau perbarui di Google Antigravity
+Dari checkout repo yang sudah dipakai Antigravity:
 
-1. Di GitHub, pilih **Code → Download ZIP**, lalu ekstrak.
-2. Ubah nama folder hasil ekstrak (mis. `Sfx-GameDesign-Skill-main`) menjadi `game-sfx-design`. Pindahkan **folder itu beserta isinya**, sehingga `SKILL.md` langsung berada di dalam `game-sfx-design`, ke salah satu lokasi:
-   - **Untuk semua workspace di Windows:** `%USERPROFILE%\.gemini\config\skills\game-sfx-design\`
-   - **Hanya untuk satu proyek:** `<workspace>/.agents/skills/game-sfx-design/`
-3. Jika sudah ada versi lama, cadangkan di luar folder skills sebelum menggantinya. Buka sesi baru dan minta Antigravity menggunakan skill `game-sfx-design`. Pastikan judul SKILL.md menunjukkan v2.0.0.
+```sh
+git pull --ff-only origin main
+```
 
-Lihat [dokumentasi Agent Skills Antigravity](https://antigravity.google/docs/skills/). Download ZIP atau checkout repo tidak otomatis menyinkronkan versi yang sudah terpasang.
+Perintah itu hanya melakukan fast-forward; jika Git menolak karena perubahan lokal atau riwayat bercabang, simpan perubahanmu dulu. Pastikan folder checkout tersebut masih terdaftar sebagai sumber skill, lalu buka sesi Antigravity baru dan panggil `/game-sfx-design`. Judul di `SKILL.md` harus menunjukkan v3.0.0. [Dokumentasi skill Antigravity](https://antigravity.google/docs/skills/).
 
-## Verifikasi
+## Coba v3
 
-Dari folder yang memuat `SKILL.md`, jalankan `node --test tests/*.test.mjs`. Lihat [catatan verifikasi](references/verification.md) untuk contoh engine, dependensi opsional, dan batas pengujian.
+- Buka [Listening Benchmark](Listening-Benchmark-v3.html) secara lokal untuk uji buta, perbandingan A/B, dan ekspor hasil.
+- Buka [Review Studio](Review-Studio-v3.html) secara lokal untuk waveform, footage, cue sheet, dan event log.
+- [Prioritas SFX dan sumber aset legal](references/priority-sfx-sources.md) tetap tersedia.
+- [Hybrid Forge](references/hybrid-forge.md), [Mix & Readability](references/mix-readability.md), [Asset Catalog](references/release-catalog.md), dan [tiga demo Production Suite](assets/production-v30/index.html).
+- [Riwayat versi](CHANGELOG.md) dan [hasil serta batas verifikasi](VERIFICATION.md).
+
+Dari akar repo jalankan `node --test tests/*.test.mjs`. Buka file HTML dari checkout, bukan dari tampilan kode pada GitHub. Tidak ada file game produksi atau data pemain di repo ini.

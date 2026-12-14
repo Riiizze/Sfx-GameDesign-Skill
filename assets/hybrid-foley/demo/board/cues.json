@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "project": "Hybrid Foley Lab | trail and equipment",
+  "cues": [
+    {
+      "id": "trail_step",
+      "phase": "gesture",
+      "trigger": "animation_marker",
+      "marker": "FootContact",
+      "emitter": "ground",
+      "priority": "secondary",
+      "timing": "proposed",
+      "variants": [
+        {
+          "file": "wav/trail_step_01.wav",
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.; Original procedural synthesis by this renderer; no external recording.",
+          "sha256": "45ef4de28d67f05bc991616db4f8da34eddbbae7292e891bc1e0ab8382073289"
+        },
+        {
+          "file": "wav/trail_step_02.wav",
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.; Original procedural synthesis by this renderer; no external recording.",
+          "sha256": "5276ae407dfe6a64298af5ec92af81a33def5755e2c6928e814bf4c231f10ae1"
+        }
+      ]
+    },
+    {
+      "id": "gear_latch",
+      "phase": "feedback",
+      "trigger": "game_event",
+      "emitter": "source",
+      "priority": "secondary",
+      "timing": "event",
+      "variants": [
+        {
+          "file": "wav/gear_latch_01.wav",
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.; Original procedural synthesis by this renderer; no external recording.",
+          "sha256": "d5bce8d032a4329179318780665253321fcf242887bccf539166b779757ab96e"
+        },
+        {
+          "file": "wav/gear_latch_02.wav",
+          "rights": "Original demo fixture; reuse and modification allowed, including game use. | Game SFX Design Hybrid Foley demo | Procedurally generated from scratch by make-sources.mjs. Not a field recording.; Original procedural synthesis by this renderer; no external recording.",
+          "sha256": "b309bf933778e980bf90d5acfea26191dc51e8e256a9db65cd68ae5677002f3a"
+        }
+      ]
+    }
+  ]
+}

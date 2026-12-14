@@ -1,0 +1,1138 @@
+{
+  "schemaVersion": 2,
+  "title": "Game SFX Design | Forge",
+  "version": "3.0.0",
+  "legacySheet": "assets/golden/cues.json",
+  "migrationNotes": [],
+  "history": [
+    {
+      "version": "3.0.0",
+      "summary": "Migrated schema 1, pinned original bytes and separate preview role. Device status not assumed."
+    }
+  ],
+  "cues": [
+    {
+      "id": "hit",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "target",
+      "distance": "near",
+      "outcome": "hit",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.default",
+        "match": "hit",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "organic",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/hit_01.wav",
+          "role": "master",
+          "sha256": "65f4361f452b8c336049682a37cc7b485946fb859926879a11fccf79fff59a4d",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/hit_02.wav",
+          "role": "master",
+          "sha256": "ce3f7a681e61031394850d4cda65c5ad052c9b78ac21c09f76b6eecd732f1a24",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/hit_03.wav",
+          "role": "master",
+          "sha256": "3e1253e110135996c2d4e601b29b561f510ec1b30c7b2fbe578f0bd70fa311e0",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "heavy_hit",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "target",
+      "distance": "near",
+      "outcome": "hit",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.heavy",
+        "match": "hit",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "earth",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/heavy_hit_01.wav",
+          "role": "master",
+          "sha256": "e5c6ecdb2fc6d1ff24704d4591ba2a017ceb5a9e7e075356b18857e20ac5e7b6",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/heavy_hit_02.wav",
+          "role": "master",
+          "sha256": "4e6ae20b3ddf122a00f122f2972c9e9677e5b8846e9114f45e5778a413b41f6b",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/heavy_hit_03.wav",
+          "role": "master",
+          "sha256": "163eacfeaf427553f2ebd1301c19b72ed8532f46261ebb2013d50cd7d35521b8",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "crit",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "target",
+      "distance": "near",
+      "outcome": "crit",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.default",
+        "match": "crit",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "organic",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/crit_01.wav",
+          "role": "master",
+          "sha256": "924cd4ab92a836af348218bc46d75b5863ebaf1b867148eb1a022346d9206530",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/crit_02.wav",
+          "role": "master",
+          "sha256": "5deb0fd651201e9fe6c11bbb82480a9943779dd55815d3b87269cc3e40f846e7",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/crit_03.wav",
+          "role": "master",
+          "sha256": "0797c596212c199e83e1c24be0da26915d3828e825bb278d8cfaeafca37f925f",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "target",
+      "distance": "near",
+      "outcome": "block",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.default",
+        "match": "block",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "mechanical",
+      "style": "unclassified",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/block_01.wav",
+          "role": "master",
+          "sha256": "6dd80eaf61f419a86f4ac8238bc5629b5ea2e95e4a9f1484b12d9e6dedb52b63",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/block_02.wav",
+          "role": "master",
+          "sha256": "b4e5099b1f3efc0fab3bff07e8c6521a239a0c42626497061eb3bfbb780da7ac",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/block_03.wav",
+          "role": "master",
+          "sha256": "5ed5615c5450927ffb43b899d99bc77d46fa9b89ada31448479baeddb1e79d0a",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "miss",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "source",
+      "distance": "near",
+      "outcome": "miss",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.default",
+        "match": "miss",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "air",
+      "style": "unclassified",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/miss_01.wav",
+          "role": "master",
+          "sha256": "226633f6ce8dc932d9b48e52f5e849ccd3f2bcdda95d8bc433b3a312db86b724",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/miss_02.wav",
+          "role": "master",
+          "sha256": "a49fc9af8917a0d27ef8436599e53b8b4232dbd740205104bf1eef7274f22e57",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/miss_03.wav",
+          "role": "master",
+          "sha256": "f5f51b6e0f6a0989226392db509d97be0c9863c46a74b812ea58ff5269d8a659",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ko",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "target",
+      "distance": "near",
+      "outcome": "ko",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.default",
+        "match": "ko",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "earth",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/ko_01.wav",
+          "role": "master",
+          "sha256": "51d136513a454b85f134a382a718efad37edeef6f9a493290a743ce108c9d48f",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ko_02.wav",
+          "role": "master",
+          "sha256": "511de8c29776bfc78c7ecc8e648bc2db5e8d25960109d43bdcca1009ce3a9252",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ko_03.wav",
+          "role": "master",
+          "sha256": "97e1536d81da53cd8685b63a821b5c6d43721cea43cd657313c9f5702d2fb316",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "whoosh",
+      "phase": "gesture",
+      "priority": "secondary",
+      "emitter": "source",
+      "distance": "near",
+      "route": {
+        "trigger": "animation_marker",
+        "event": "Swing"
+      },
+      "material": "air",
+      "style": "unclassified",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/whoosh_01.wav",
+          "role": "master",
+          "sha256": "954c7b89584e7a3aa52cc185f49b738d35da5131918bf5c5628fb458b8f10a6e",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/whoosh_02.wav",
+          "role": "master",
+          "sha256": "eb1a3fc17313ce0e79abe3ce625ecf0cd228b81e470212b87bcd9c9a53bf34be",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/whoosh_03.wav",
+          "role": "master",
+          "sha256": "0b27ef5b8777cdfc42f0463ca0a299bfd1a15d83432d48a21e69504cf963e226",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "parry",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "target",
+      "distance": "near",
+      "outcome": "block",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.parry",
+        "match": "block",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "metal",
+      "style": "mechanical",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/parry_01.wav",
+          "role": "master",
+          "sha256": "c0f7719de11c435113bea72429701d70c02ba886866722f466c7749b256fa09e",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/parry_02.wav",
+          "role": "master",
+          "sha256": "69a9bfbdec963f59ca763c4632207afe69db221a234a478b187673de7e3ef728",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/parry_03.wav",
+          "role": "master",
+          "sha256": "0695b61e0e7ea8f9a40fcc44069e26dc5a5a821c71b9d2cfc0740ad0aaedf830",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hit_ice",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "target",
+      "distance": "near",
+      "outcome": "hit",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.ice",
+        "match": "hit",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "elemental",
+      "style": "unclassified",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/hit_ice_01.wav",
+          "role": "master",
+          "sha256": "0bc5efe5465d2376f0392224ed6bbb9c158cd85d4f5e8c5bca5005c1d3498a24",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/hit_ice_02.wav",
+          "role": "master",
+          "sha256": "581f3f82d0405c862e2f570e7031b4715e1ad751554d046ca7d2c83a5d4b6c26",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/hit_ice_03.wav",
+          "role": "master",
+          "sha256": "b54b95210411dde1761d7d1ee943609e2e4ce245e7e63ecd07783866410f70ec",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hit_pulse",
+      "phase": "outcome",
+      "priority": "core",
+      "emitter": "target",
+      "distance": "near",
+      "outcome": "hit",
+      "route": {
+        "trigger": "confirmed_result",
+        "event": "combat.pulse",
+        "match": "hit",
+        "dedupe": "castId+hitIndex"
+      },
+      "material": "electronic",
+      "style": "unclassified",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/hit_pulse_01.wav",
+          "role": "master",
+          "sha256": "402391f85f409794d508395b0560b824f12892264e93738ad5c54497b81e40df",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/hit_pulse_02.wav",
+          "role": "master",
+          "sha256": "a527866e02157ec02748180951d04ed94eaa13149f4bf6350fd962cc29e0b30d",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/hit_pulse_03.wav",
+          "role": "master",
+          "sha256": "b2ab659f7bb81fc08e3dedbf34a62f6ca61bd71215e6a35cd50a7004d53a7a95",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ui_focus",
+      "phase": "feedback",
+      "priority": "secondary",
+      "emitter": "ui",
+      "distance": "ui",
+      "route": {
+        "trigger": "game_event",
+        "event": "ui_focus"
+      },
+      "material": "felt",
+      "style": "cozy",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/ui_focus_01.wav",
+          "role": "master",
+          "sha256": "44d1b67eb51a0f262d32cfdf2e4db062b82f0668d3ec679a2bfcb2dfe69a40bb",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ui_focus_02.wav",
+          "role": "master",
+          "sha256": "877509bc9737db4989b60eac3e309f49a05d95b96cc8c3dd876644addffabc29",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ui_focus_03.wav",
+          "role": "master",
+          "sha256": "b5b964b02b8de3364ca9b05d4620583230b77661679bd7831d39b63bf9cdd65a",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ui_confirm",
+      "phase": "feedback",
+      "priority": "core",
+      "emitter": "ui",
+      "distance": "ui",
+      "route": {
+        "trigger": "game_event",
+        "event": "ui_confirm"
+      },
+      "material": "porcelain",
+      "style": "cozy",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/ui_confirm_01.wav",
+          "role": "master",
+          "sha256": "897992a3ef468e5fc45875e1b3c9d1be4b0762ab2618bf54c68f926f63759be6",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ui_confirm_02.wav",
+          "role": "master",
+          "sha256": "82ad311c595ce772a5aa7492a01f91739d2aefc3bd6be1e090e6ef8f2a418d0b",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ui_confirm_03.wav",
+          "role": "master",
+          "sha256": "d48e5b79059f68d43f263007d820c7c20be31f7a7819a5727691fd840fa7062f",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ui_error",
+      "phase": "feedback",
+      "priority": "core",
+      "emitter": "ui",
+      "distance": "ui",
+      "route": {
+        "trigger": "game_event",
+        "event": "ui_error"
+      },
+      "material": "felt",
+      "style": "cozy",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/ui_error_01.wav",
+          "role": "master",
+          "sha256": "bc0712bb74eac48e4a9be2c274250176a63bcc371c3c33c2d4b588c059c9ab19",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ui_error_02.wav",
+          "role": "master",
+          "sha256": "bd8c58c0bd270c7ad8a01ad3d5da44ad7da40a77176de7c2e45f71dae3eefa5a",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ui_error_03.wav",
+          "role": "master",
+          "sha256": "2048931805dd18f0804f3005fdd0d6d8f59433bbb2df4acafb968adeba86a3df",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ui_reward",
+      "phase": "feedback",
+      "priority": "core",
+      "emitter": "ui",
+      "distance": "ui",
+      "route": {
+        "trigger": "game_event",
+        "event": "ui_reward"
+      },
+      "material": "porcelain",
+      "style": "cozy",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/ui_reward_01.wav",
+          "role": "master",
+          "sha256": "d79ccb854975364c1e7c441806fcc858b10ec95bcafa2e083beb0575899e0ce6",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ui_reward_02.wav",
+          "role": "master",
+          "sha256": "c8a5507daa884a0df05393ec8565bb9f6554ad178dffcbbdc480d76ea379270c",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ui_reward_03.wav",
+          "role": "master",
+          "sha256": "ab57238d3b85e9f98bf27c39c0d736c8e58e22c85307cae9d12f043c44e4f43f",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "step_gravel",
+      "phase": "gesture",
+      "priority": "secondary",
+      "emitter": "ground",
+      "distance": "near",
+      "route": {
+        "trigger": "animation_marker",
+        "event": "FootContact",
+        "surface": "gravel"
+      },
+      "material": "earth",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/step_gravel_01.wav",
+          "role": "master",
+          "sha256": "df1ace34aa267a07567d7b9394d2b80f0c1e5061884cbc8326825d0125cc3889",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/step_gravel_02.wav",
+          "role": "master",
+          "sha256": "165d24c5fbb5b311326cc224ad69c8ba75a346de18374d6d388cfe83823a6e9f",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/step_gravel_03.wav",
+          "role": "master",
+          "sha256": "7a305c15ec4c1f061dd711c1482d218b86823aa96bfe6e579278eafa5f5bc111",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "step_grass",
+      "phase": "gesture",
+      "priority": "secondary",
+      "emitter": "ground",
+      "distance": "near",
+      "route": {
+        "trigger": "animation_marker",
+        "event": "FootContact",
+        "surface": "grass"
+      },
+      "material": "organic",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/step_grass_01.wav",
+          "role": "master",
+          "sha256": "afff9bab490f8e0b7a6c43cbf2ad3d4830e5c6941843bf386a836cb987bef7cf",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/step_grass_02.wav",
+          "role": "master",
+          "sha256": "0884824452dbc9433fb0c748d6dee3e45de808676463e5ea9248dccf1429bda4",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/step_grass_03.wav",
+          "role": "master",
+          "sha256": "df482609495289499108333a750d90503a04f4081e366f5fab306c5e96f780a4",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "step_wood",
+      "phase": "gesture",
+      "priority": "secondary",
+      "emitter": "ground",
+      "distance": "near",
+      "route": {
+        "trigger": "animation_marker",
+        "event": "FootContact",
+        "surface": "wood"
+      },
+      "material": "wood",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/step_wood_01.wav",
+          "role": "master",
+          "sha256": "8c127bcae2595cc78cff19dd6448eced8bb7fcfb738931585800a3a485b91608",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/step_wood_02.wav",
+          "role": "master",
+          "sha256": "c77791de04189be09c7d43bdcb441f1430ad50679dfe44ccb52cbac8b8fe0a9a",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/step_wood_03.wav",
+          "role": "master",
+          "sha256": "26f5938bfaf6b98c16a40d80514d2d1f4704e8bfb6ef37b8bc11d606fb92de80",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "phase": "feedback",
+      "priority": "secondary",
+      "emitter": "ground",
+      "distance": "near",
+      "route": {
+        "trigger": "game_event",
+        "event": "landing"
+      },
+      "material": "earth",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": false,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/landing_01.wav",
+          "role": "master",
+          "sha256": "c501ec993d47c3c764e895e2ae4cd1b4b3d0577f89560e1343cded592ae6073c",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/landing_02.wav",
+          "role": "master",
+          "sha256": "c2ad130375d5fd2e79047cc1d4730b8ee76ccfa22464954f983c2db53c2089c2",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/landing_03.wav",
+          "role": "master",
+          "sha256": "d0baf64fadf93a5de5c05cdc47afaccff3d3e3c5eb38eeda63156f0d7106294f",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ambience_forest",
+      "phase": "residue",
+      "priority": "decorative",
+      "emitter": "source",
+      "distance": "world",
+      "route": {
+        "trigger": "game_event",
+        "event": "ambience_forest"
+      },
+      "material": "organic",
+      "style": "natural",
+      "devices": [
+        "any"
+      ],
+      "loop": true,
+      "qa": {
+        "status": "not-tested",
+        "evidence": "Imported schema 1; request QA before making device claims."
+      },
+      "masters": [
+        {
+          "path": "assets/golden/wav/ambience_forest_01.wav",
+          "role": "master",
+          "sha256": "361d90b4dcc7a9edb9844357e531c72a8cf12d92858d97f4563fb340e385d866",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ambience_forest_02.wav",
+          "role": "master",
+          "sha256": "c10bdeaa62a94ce133ff579db26d8cbd8cde95a80830ba40977b8d53644c17e0",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        },
+        {
+          "path": "assets/golden/wav/ambience_forest_03.wav",
+          "role": "master",
+          "sha256": "7c286addcfe9ccfa849f50dfc92d78f7fec9f994ce181fbe0eff5f2b5c3202a5",
+          "source": {
+            "status": "original",
+            "method": "Original synthesis ported from confirmed v2 Golden Forge recipe",
+            "recipe": "scripts/forge-sfx.mjs",
+            "note": "Original procedural synthesis for this pack; no sampled recordings, third-party audio, music or voice."
+          }
+        }
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "role": "preview",
+      "path": "assets/golden/preview/showcase.wav",
+      "sha256": "cf27903b4ccbcad7457b6a665953bad68e985aa80d552493545187a658c69b96",
+      "cues": [
+        "hit",
+        "heavy_hit",
+        "crit",
+        "block",
+        "miss",
+        "ko",
+        "whoosh",
+        "parry",
+        "hit_ice",
+        "hit_pulse",
+        "ui_focus",
+        "ui_confirm",
+        "ui_error",
+        "ui_reward",
+        "step_gravel",
+        "step_grass",
+        "step_wood",
+        "landing",
+        "ambience_forest"
+      ],
+      "sourceNote": "Review-only WAV assembled from documented master cues; do not route as a one-shot."
+    }
+  ]
+}

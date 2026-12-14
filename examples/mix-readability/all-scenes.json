@@ -1,0 +1,630 @@
+{
+  "scope": "offline PCM capture and mono/narrow-band model, not a listening study or device recording",
+  "host": {
+    "os": "linux",
+    "arch": "x64",
+    "node": "v24.24.0"
+  },
+  "settings": {
+    "sampleRate": 48000,
+    "windowMs": 100,
+    "profiles": {
+      "headphone": {
+        "width": 0.8,
+        "maxVoices": 7,
+        "ambience": 0.095,
+        "music": 0.053,
+        "dbDuck": -5,
+        "shortenMs": 335
+      },
+      "small": {
+        "width": 0,
+        "maxVoices": 5,
+        "ambience": 0.075,
+        "music": 0.04,
+        "dbDuck": -7,
+        "shortenMs": 215
+      }
+    }
+  },
+  "notMeasured": [
+    "listener recognition",
+    "headphone/device playback",
+    "true peak",
+    "engine/network performance"
+  ],
+  "scenes": [
+    {
+      "key": "crit",
+      "preset": "headphone",
+      "A": {
+        "mixPeakDbfs": -10.649,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "crit",
+            "startMs": 390,
+            "variant": 1,
+            "textFallback": "Crit",
+            "monoMarginDb": 5.519,
+            "narrowBandMarginDb": 4.666
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -12.21,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 6,
+        "labels": [
+          {
+            "id": "crit",
+            "startMs": 390,
+            "variant": 1,
+            "textFallback": "Crit",
+            "monoMarginDb": 13.395,
+            "narrowBandMarginDb": 12.032
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "crit",
+          "delta": 7.876,
+          "deltaNarrow": 7.366
+        }
+      ],
+      "hashes": {
+        "crit-headphone-A-mix.wav": "1ee6cd9a8916bf01d2702eb7d6913cf557f5d38caa3b8cecd841b87e19fae77a",
+        "crit-headphone-A-mono.wav": "3547bf6d849e54654841b318cf591a11f8fbe86b7f8b313ff583e0175d2ed336",
+        "crit-headphone-B-mix.wav": "3507e01e13d0f26a4f93792fd17d94f62f27d4bcc48796badadef928882cc22a",
+        "crit-headphone-B-mono.wav": "2429126857c3fb32c02e5ad28a8410ef13cc068654462e4735c783d4ddcffb0a",
+        "crit-headphone-B-core.wav": "71b318aaa17f5443ac988cde3404654003ec66e5ec70eb04f24ef0ae9a053da6",
+        "crit-headphone-B-music.wav": "a8f6340b023205bb0707891538383f2308db4c83e881239cba8f5936962206ad",
+        "crit-headphone-B-ambience.wav": "c5895c872b1297ea9b87b7035b4d797ec5f93e6696313a9a69b26b0ac461cd8b",
+        "crit-headphone-B-world.wav": "ae597ad6e3ef17757acd20eb15c88b0de775b8c185d1ac67814aac77d85cd9d1"
+      }
+    },
+    {
+      "key": "block",
+      "preset": "headphone",
+      "A": {
+        "mixPeakDbfs": -9.216,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "block",
+            "startMs": 395,
+            "variant": 1,
+            "textFallback": "Block",
+            "monoMarginDb": 0.411,
+            "narrowBandMarginDb": 2.857
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -10.511,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 6,
+        "labels": [
+          {
+            "id": "block",
+            "startMs": 395,
+            "variant": 1,
+            "textFallback": "Block",
+            "monoMarginDb": 5.986,
+            "narrowBandMarginDb": 8.414
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "block",
+          "delta": 5.575,
+          "deltaNarrow": 5.557
+        }
+      ],
+      "hashes": {
+        "block-headphone-A-mix.wav": "38bc6d6e6972976474ba7b5f9aa1bbc60628922a140816731a228102c1469bb4",
+        "block-headphone-A-mono.wav": "5107359432423d86954c9000c2c63afd5694a908392b8a0dd03a0a6a4c333226",
+        "block-headphone-B-mix.wav": "a9cfba4437cd4b055cfb506c8731c984f3e4528a298db86333c2dec7e3713cff",
+        "block-headphone-B-mono.wav": "6903198409421f42d02789b656c94a5bb6bea7cf7cef07444a06d4de23f1e932",
+        "block-headphone-B-core.wav": "da024210e0e176b14236e52f92afbcea4cee0185035450592cce3e1a64e15761",
+        "block-headphone-B-music.wav": "57c7e537cf3db97d1dafe130ca5bb7476950d0df598ede4067e56fd26e4fab0a",
+        "block-headphone-B-ambience.wav": "94bf88f4967f76d7292c9528753563b547c04da2c06363bb88b1e5cd8a7ada4f",
+        "block-headphone-B-world.wav": "74ef731955a1a7da54384311e4f93f260b082715f26afe6946ddc93536603498"
+      }
+    },
+    {
+      "key": "puzzle",
+      "preset": "headphone",
+      "A": {
+        "mixPeakDbfs": -15.616,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "ui_confirm",
+            "startMs": 285,
+            "variant": 1,
+            "textFallback": "Confirm",
+            "monoMarginDb": 4.706,
+            "narrowBandMarginDb": 5.399
+          },
+          {
+            "id": "ui_error",
+            "startMs": 600,
+            "variant": 2,
+            "textFallback": "Error",
+            "monoMarginDb": 3.67,
+            "narrowBandMarginDb": 3.48
+          },
+          {
+            "id": "ui_confirm",
+            "startMs": 910,
+            "variant": 3,
+            "textFallback": "Confirm",
+            "monoMarginDb": 5.58,
+            "narrowBandMarginDb": 6.396
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -16.491,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 6,
+        "labels": [
+          {
+            "id": "ui_confirm",
+            "startMs": 285,
+            "variant": 1,
+            "textFallback": "Confirm",
+            "monoMarginDb": 9.831,
+            "narrowBandMarginDb": 10.633
+          },
+          {
+            "id": "ui_error",
+            "startMs": 600,
+            "variant": 2,
+            "textFallback": "Error",
+            "monoMarginDb": 8.65,
+            "narrowBandMarginDb": 8.517
+          },
+          {
+            "id": "ui_confirm",
+            "startMs": 910,
+            "variant": 3,
+            "textFallback": "Confirm",
+            "monoMarginDb": 10.252,
+            "narrowBandMarginDb": 11.1
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "ui_confirm",
+          "delta": 5.125,
+          "deltaNarrow": 5.234
+        },
+        {
+          "id": "ui_error",
+          "delta": 4.98,
+          "deltaNarrow": 5.037
+        },
+        {
+          "id": "ui_confirm",
+          "delta": 4.672,
+          "deltaNarrow": 4.704
+        }
+      ],
+      "hashes": {
+        "puzzle-headphone-A-mix.wav": "c1b1bca146927770b9bdd3d5d0b6adba8032b029165d080b7830b87700d725f7",
+        "puzzle-headphone-A-mono.wav": "8c5934accb9810aa7aab6e4cb3d5d75e5254cb948d7a32305bc9950c535cbcea",
+        "puzzle-headphone-B-mix.wav": "fd9a2ec48aba6e3809ef028f9ed3283904c5a304ea595ebd5926b1c0012c769b",
+        "puzzle-headphone-B-mono.wav": "08c00138d093ce106db0b4ae089548d97ea5e84dbd4491e97cf6008e9b9aa268",
+        "puzzle-headphone-B-core.wav": "4b9ff8522016f200b39ef86f66412b362935e6d1094fdeb75b998932a236ecca",
+        "puzzle-headphone-B-music.wav": "8133461eecf800e9047051702067e6461517802a71c8e6117dd89d7500b65949",
+        "puzzle-headphone-B-ambience.wav": "ffd2d6274d23ef830341a76cbf514f7f6e07a74a4b1a0c44807140cc4a319545",
+        "puzzle-headphone-B-world.wav": "7abce8d4cd6b98d38867290dde4fb16c616ecd627679f55c34c645d92600c03a"
+      }
+    },
+    {
+      "key": "exploration",
+      "preset": "headphone",
+      "A": {
+        "mixPeakDbfs": -13.87,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "step_gravel",
+            "startMs": 235,
+            "variant": 1,
+            "textFallback": "Gravel step",
+            "monoMarginDb": 0.219,
+            "narrowBandMarginDb": -0.473
+          },
+          {
+            "id": "step_grass",
+            "startMs": 530,
+            "variant": 2,
+            "textFallback": "Grass step",
+            "monoMarginDb": -1.244,
+            "narrowBandMarginDb": -2.311
+          },
+          {
+            "id": "landing",
+            "startMs": 845,
+            "variant": 1,
+            "textFallback": "Landing",
+            "monoMarginDb": 8.596,
+            "narrowBandMarginDb": 7.059
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -14.899,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 6,
+        "labels": [
+          {
+            "id": "step_gravel",
+            "startMs": 235,
+            "variant": 1,
+            "textFallback": "Gravel step",
+            "monoMarginDb": 6.08,
+            "narrowBandMarginDb": 5.02
+          },
+          {
+            "id": "step_grass",
+            "startMs": 530,
+            "variant": 2,
+            "textFallback": "Grass step",
+            "monoMarginDb": 3.908,
+            "narrowBandMarginDb": 2.711
+          },
+          {
+            "id": "landing",
+            "startMs": 845,
+            "variant": 1,
+            "textFallback": "Landing",
+            "monoMarginDb": 13.17,
+            "narrowBandMarginDb": 11.599
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "step_gravel",
+          "delta": 5.861,
+          "deltaNarrow": 5.493
+        },
+        {
+          "id": "step_grass",
+          "delta": 5.152,
+          "deltaNarrow": 5.022
+        },
+        {
+          "id": "landing",
+          "delta": 4.574,
+          "deltaNarrow": 4.54
+        }
+      ],
+      "hashes": {
+        "exploration-headphone-A-mix.wav": "25b9c3d4c957391581ec2e14ada0541727d2c5aa332c051a33d5bc2109c59783",
+        "exploration-headphone-A-mono.wav": "0cd858bb54873deb7727dcb14c67a8858e95b3741da827a62dc5ab817e8204af",
+        "exploration-headphone-B-mix.wav": "79c00388a703991e326fb22d7713f368ed3ba7281d26b92c24dd688ee13cf25f",
+        "exploration-headphone-B-mono.wav": "4fa44b914597c3c2fccdeba737c8ef797481bf89ed8a84e3c8c18f371dac1a92",
+        "exploration-headphone-B-core.wav": "52532ff9a18d21af7e53e5f16293eca9afe53b9cff02dd8505ee8e7fe51059ac",
+        "exploration-headphone-B-music.wav": "2be36f0ad52fe8046b236c9c7523d46d4c58b30e841bb2fe1f138caca1ccdcf6",
+        "exploration-headphone-B-ambience.wav": "eb9b645a6de4891a86bb1fc084dadec4db9d3e2c547a567bd1d9fea56f551315",
+        "exploration-headphone-B-world.wav": "7f520be431bb93a819a13d712c427f5612e7bbc220e11c6c7300163dcb647044"
+      }
+    },
+    {
+      "key": "crit",
+      "preset": "small",
+      "A": {
+        "mixPeakDbfs": -11,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "crit",
+            "startMs": 390,
+            "variant": 1,
+            "textFallback": "Crit",
+            "monoMarginDb": 5.876,
+            "narrowBandMarginDb": 5.054
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -12.331,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 4,
+        "labels": [
+          {
+            "id": "crit",
+            "startMs": 390,
+            "variant": 1,
+            "textFallback": "Crit",
+            "monoMarginDb": 16.718,
+            "narrowBandMarginDb": 15.286
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "crit",
+          "delta": 10.842,
+          "deltaNarrow": 10.232
+        }
+      ],
+      "hashes": {
+        "crit-small-A-mix.wav": "8ebf4c20332dec863ff3cd19c696f68fb0bdb7c838bfa8b21d5b19bab5912a66",
+        "crit-small-A-mono.wav": "eeabedc545e6d866342565865f9159c7c4abeef7a7a2eaf69f2b8888a15dd372",
+        "crit-small-B-mix.wav": "2802ef179701c7ce4bbbd58690882e56b15f0318ec95a82a0e126e28e954eebe",
+        "crit-small-B-mono.wav": "dfa94ac3d8691b54e62bdbc426eea272738578d1fd8cfbfd932409de7faa5540",
+        "crit-small-B-core.wav": "71b318aaa17f5443ac988cde3404654003ec66e5ec70eb04f24ef0ae9a053da6",
+        "crit-small-B-music.wav": "ed0c07fd15b7ecd7bcaff47fef7ba7c61b41d1271c31712b9dd18f13c4d264d3",
+        "crit-small-B-ambience.wav": "1bcdb5b9e6547931c955bbb823027ddba628f2899342fd751b84f7f36588bb62",
+        "crit-small-B-world.wav": "547e40fa6a17aac349434a9eca3a079fb7227470b5a82e10cdb80316508fd216"
+      }
+    },
+    {
+      "key": "block",
+      "preset": "small",
+      "A": {
+        "mixPeakDbfs": -9.719,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "block",
+            "startMs": 395,
+            "variant": 1,
+            "textFallback": "Block",
+            "monoMarginDb": 0.458,
+            "narrowBandMarginDb": 3.183
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -11.347,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 4,
+        "labels": [
+          {
+            "id": "block",
+            "startMs": 395,
+            "variant": 1,
+            "textFallback": "Block",
+            "monoMarginDb": 7.855,
+            "narrowBandMarginDb": 10.809
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "block",
+          "delta": 7.397,
+          "deltaNarrow": 7.626
+        }
+      ],
+      "hashes": {
+        "block-small-A-mix.wav": "d1b89bd658710044f4f234c8c8203342565c4bed03bdccc6c8bde80e4d8e8615",
+        "block-small-A-mono.wav": "c61eb060e8f4a9e4cf1b48ab5f4168bc8a1df2ffc12db7184553bb5fe8623368",
+        "block-small-B-mix.wav": "8c6165a0828486834249e597d26c1fe10a377ae63eac824ba5d41302826da96a",
+        "block-small-B-mono.wav": "444e39ef21f7ba5e881df65bb676f10c0d66a364b1b8b6b2cb1e048a00cba274",
+        "block-small-B-core.wav": "da024210e0e176b14236e52f92afbcea4cee0185035450592cce3e1a64e15761",
+        "block-small-B-music.wav": "12d0f3fa476d8b7db44bf305a14f74643e5d19e4789c5af769cdb5863b47bdaa",
+        "block-small-B-ambience.wav": "264847dbd2afcdc71038c5f65ce0109eb710e8c6bd8a41707bb06b9f91fdf1bc",
+        "block-small-B-world.wav": "89853256d5bd6808a97ed6509e035d8d7992f4e7a5ae66015dd51e3e47dcdd9e"
+      }
+    },
+    {
+      "key": "puzzle",
+      "preset": "small",
+      "A": {
+        "mixPeakDbfs": -16.145,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "ui_confirm",
+            "startMs": 285,
+            "variant": 1,
+            "textFallback": "Confirm",
+            "monoMarginDb": 6.635,
+            "narrowBandMarginDb": 7.242
+          },
+          {
+            "id": "ui_error",
+            "startMs": 600,
+            "variant": 2,
+            "textFallback": "Error",
+            "monoMarginDb": 5.738,
+            "narrowBandMarginDb": 5.491
+          },
+          {
+            "id": "ui_confirm",
+            "startMs": 910,
+            "variant": 3,
+            "textFallback": "Confirm",
+            "monoMarginDb": 7.774,
+            "narrowBandMarginDb": 8.539
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -17.114,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 4,
+        "labels": [
+          {
+            "id": "ui_confirm",
+            "startMs": 285,
+            "variant": 1,
+            "textFallback": "Confirm",
+            "monoMarginDb": 13.81,
+            "narrowBandMarginDb": 14.565
+          },
+          {
+            "id": "ui_error",
+            "startMs": 600,
+            "variant": 2,
+            "textFallback": "Error",
+            "monoMarginDb": 12.703,
+            "narrowBandMarginDb": 12.534
+          },
+          {
+            "id": "ui_confirm",
+            "startMs": 910,
+            "variant": 3,
+            "textFallback": "Confirm",
+            "monoMarginDb": 14.466,
+            "narrowBandMarginDb": 15.331
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "ui_confirm",
+          "delta": 7.175,
+          "deltaNarrow": 7.323
+        },
+        {
+          "id": "ui_error",
+          "delta": 6.965,
+          "deltaNarrow": 7.043
+        },
+        {
+          "id": "ui_confirm",
+          "delta": 6.692,
+          "deltaNarrow": 6.792
+        }
+      ],
+      "hashes": {
+        "puzzle-small-A-mix.wav": "08e63d005fdf99e047a801c86868e892d8833265b4f3624fe908335e0caf51b6",
+        "puzzle-small-A-mono.wav": "74977ed2f7a4ffa7349301ad5874f0abb34b743b19df984af72620ae9c662345",
+        "puzzle-small-B-mix.wav": "9819800af648ca7c061362b53d5eb7b693a622b9113f783331ba6db73111187a",
+        "puzzle-small-B-mono.wav": "ac5fe3b93a0774c0320f51f7c21f010cf065de4ca2b1defcb50be7b03436df29",
+        "puzzle-small-B-core.wav": "4b9ff8522016f200b39ef86f66412b362935e6d1094fdeb75b998932a236ecca",
+        "puzzle-small-B-music.wav": "eee9527314d6646a5438964cc64e1aad0dd550db9f04f4ee79343ebb86547fb0",
+        "puzzle-small-B-ambience.wav": "5301f15173f9319cd1fd4cdab7ace3007ba2324884d770bfd81049ec016735ea",
+        "puzzle-small-B-world.wav": "276e43e4f89be54808891ee2c7e00a8a34fd0ab2b357058ba08cabcd70bbb81d"
+      }
+    },
+    {
+      "key": "exploration",
+      "preset": "small",
+      "A": {
+        "mixPeakDbfs": -14.432,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 12,
+        "labels": [
+          {
+            "id": "step_gravel",
+            "startMs": 235,
+            "variant": 1,
+            "textFallback": "Gravel step",
+            "monoMarginDb": 1.331,
+            "narrowBandMarginDb": 0.786
+          },
+          {
+            "id": "step_grass",
+            "startMs": 530,
+            "variant": 2,
+            "textFallback": "Grass step",
+            "monoMarginDb": 0.052,
+            "narrowBandMarginDb": -1.002
+          },
+          {
+            "id": "landing",
+            "startMs": 845,
+            "variant": 1,
+            "textFallback": "Landing",
+            "monoMarginDb": 11.03,
+            "narrowBandMarginDb": 9.494
+          }
+        ]
+      },
+      "B": {
+        "mixPeakDbfs": -15.48,
+        "clips": 0,
+        "requestedDecoration": 12,
+        "acceptedDecoration": 4,
+        "labels": [
+          {
+            "id": "step_gravel",
+            "startMs": 235,
+            "variant": 1,
+            "textFallback": "Gravel step",
+            "monoMarginDb": 9.758,
+            "narrowBandMarginDb": 8.655
+          },
+          {
+            "id": "step_grass",
+            "startMs": 530,
+            "variant": 2,
+            "textFallback": "Grass step",
+            "monoMarginDb": 8.652,
+            "narrowBandMarginDb": 7.525
+          },
+          {
+            "id": "landing",
+            "startMs": 845,
+            "variant": 1,
+            "textFallback": "Landing",
+            "monoMarginDb": 17.339,
+            "narrowBandMarginDb": 15.745
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "id": "step_gravel",
+          "delta": 8.427,
+          "deltaNarrow": 7.869
+        },
+        {
+          "id": "step_grass",
+          "delta": 8.6,
+          "deltaNarrow": 8.527
+        },
+        {
+          "id": "landing",
+          "delta": 6.309,
+          "deltaNarrow": 6.251
+        }
+      ],
+      "hashes": {
+        "exploration-small-A-mix.wav": "675aad90fd8e8b3bcbbcf3372042ffd07e5c991deb63d66e5606d972bda43062",
+        "exploration-small-A-mono.wav": "ddd04e2272bd610f3be3705724e5b5a4cbfd96dfe1a4ad8adb7ea26e97611dea",
+        "exploration-small-B-mix.wav": "1af933525804ff58a218101a663456b103037a24168969bb25c50425cf218a60",
+        "exploration-small-B-mono.wav": "0058b00b8ae0727c7f968b955f70d319dec7d71dfda609f886ed69e183bddc5a",
+        "exploration-small-B-core.wav": "52532ff9a18d21af7e53e5f16293eca9afe53b9cff02dd8505ee8e7fe51059ac",
+        "exploration-small-B-music.wav": "a60dcaf8ac082ac754703065cc75ca522663a1bcff776f23c0a0611d4ac33324",
+        "exploration-small-B-ambience.wav": "3e0c5d40306e4cd9fd93e58bd9ca7f0d2e8adc19e2a8d97c1a5f42b50c85a15b",
+        "exploration-small-B-world.wav": "ba37658968694a427d80d414994bd632307b9cde0ea2918af6329247081f1a4f"
+      }
+    }
+  ]
+}

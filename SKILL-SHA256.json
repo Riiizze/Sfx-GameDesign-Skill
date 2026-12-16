@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "name": "game-sfx-design",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "files": {
-    "SKILL.md": "e2aba5ef814d6661cab2599cd4bf08d6c5eb00d3889342a1d139a689f46c9355",
+    "SKILL.md": "64a673d173466468c6524ce932c846ab67150d2532b43cee83690cf752d92885",
     "assets/audition.template.html": "951220238f04e38a715728f27d2dcf04b8b7d0b65e7baf6fbbaac0f2ec920d8a",
     "assets/cue-sheet.example.json": "8721642131eb4a8f955c3a0ddaa713718bb3e4627e2f20212c00e2136ff68ab6",
     "assets/engine-demo/cues.json": "d6164c30a0ba61d78b408c1fad77899e60414fa11ed6323bd7365d6f781865f6",
@@ -228,6 +228,17 @@
     "tests/sfx-timeline.test.mjs": "b0f39003ea8b7b97e16e8292ac78b91ba2af81f99f4c830e4e6f032dce2d9dd6",
     "tests/v3-review.browser.cjs": "8129f6fdd2f97ad787986700dd85ec88efbfd3f658a293aeef359e68979c2349",
     "tests/v3-review.test.mjs": "83b2c2259cfc190d642d711275cc4719d74a47d4609e2c9807a7611e9bbcfdc7",
-    "references/priority-sfx-sources.md": "f3be8eb72e032c1a8579a272695ab9a850c83c039277f2210d2302365f6958ce"
+    "references/priority-sfx-sources.md": "f3be8eb72e032c1a8579a272695ab9a850c83c039277f2210d2302365f6958ce",
+    "references/vfx-to-sfx.md": "cbb230b97a4c04360cc55af5b3d04cf7eadb6f9a7fd52b85f3021050bb71e0d2",
+    "scripts/audacity_bridge.py": "ae29a274705672180928edbf2c2a1d55f86befef239f9a8f140cf5f946129130",
+    "scripts/vfx-sfx.mjs": "fc50bb233cb56657682085f42d4da3a4bee38081681d32605d789dd19bfd14fc",
+    "scripts/vfx_detect.py": "ecfdd9631254e6558f9918e36199946eac1911e61283346a93557ff0942b3702",
+    "scripts/vfx_media.py": "b5e65455a78d18ec3b85c99d08820fc561da454fe4e4e14b85207338b768720e",
+    "scripts/vfx_sfx.py": "89f74c1d35c9fb307ea26b29a76f0c874c925cf45572d91c35179e589b184b88",
+    "scripts/vfx_sound.py": "facdc0e981de87b6c793dd02dd590886acb7d01aacfc66a004c8d9602dafccf2",
+    "tests/test_vfx_sfx.py": "c2fe0d895ba67825725e547785401a01b049dbc7d5507cf57e3bcdbb93a9e630",
+    "examples/studi-sfx/README.md": "6fc30a98ef7cb84c3ad632fe6356780f541002083506f9473ff38eb6c50e76f1",
+    "examples/studi-sfx/gelombang-abc.wav": "bc64673ebf505f5013537a439717f324760282d921acd944b47cc6706f5ffedf",
+    "examples/studi-sfx/gelombang.mjs": "b89c9472726475ed65f74db7444555c6ea48812f4da0e3370d8843bdac745f84"
   }
 }

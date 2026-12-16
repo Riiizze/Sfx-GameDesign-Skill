@@ -1,14 +1,15 @@
 ---
 name: game-sfx-design
-description: Rancang, analisis, render, uji, dan integrasikan efek suara gameplay lintas genre dan engine. Gunakan untuk impact, VFX dan animasi, UI, foley, ambience, spatial mix, serta review A/B. Bukan untuk komposisi BGM.
+description: Buat SFX otomatis dari video VFX atau animasi dengan Python, FFmpeg dan Audacity. Gunakan untuk sinkronisasi efek suara game Roblox dan engine lain, render WAV dan preview MP4, impact, UI, foley, ambience, spatial mix, uji A/B serta integrasi gameplay.
 ---
 
-# Game SFX Design v3.0.0
+# Game SFX Design v4.0.0
 
 Mulai dari fungsi bunyi: **apa yang terjadi, kapan, dan dari mana**. Ambil genre, perspektif kamera, kepadatan adegan, dan perangkat dari proyek yang sedang dikerjakan. Jangan membawa palette, marker, atau asset ID dari proyek lama tanpa alasan.
 
 ## Pilih workflow
 
+- **Video VFX menjadi SFX otomatis** — Ikuti [alur video ke audio](references/vfx-to-sfx.md). Jalankan `node "<folder skill>/scripts/vfx-sfx.mjs" "<video>" --out "<folder hasil baru>"` di ruang kerja pengguna. Periksa gambar, timing dan mix, koreksi `plan.json` bila perlu, lalu berikan preview, WAV dan bahan Audacity. Pakai [catatan studi referensi](examples/studi-sfx/README.md) untuk membandingkan gerak, jeda dan pelepasan. Timing visual tetap usulan sampai ada bukti gameplay.
 - **Prioritas cue dan sumber aset legal:** [panduan prioritas SFX dan lisensi](references/priority-sfx-sources.md). Gunakan untuk memilih cue inti dan mencatat hak pakai.
 
 - **Merancang cue dan render:** [resep peran/material](references/combat-sound-recipes.md), [Forge Lab](references/forge-lab.md) atau [Hybrid Forge](references/hybrid-forge.md). Pisahkan transient, body, dan tail. Gunakan hanya sumber yang pembuatannya atau hak pakainya diketahui; jangan menyalin audio referensi tanpa izin. Simpan seed dan stems jika opsi desain akan dibandingkan.

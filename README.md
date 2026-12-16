@@ -1,6 +1,20 @@
-# Game SFX Design v3.0.0
+# Game SFX Design v4.0.0
 
 Skill lintas genre dan engine untuk merancang, membuat, menyinkronkan, dan menguji efek suara gameplay. [SKILL.md](SKILL.md) adalah entry point di akar repo.
+
+## Buat suara dari video
+
+Di Codex, panggil skill dengan contoh berikut.
+
+> $game-sfx-design Buat SFX dari video portal.mp4, mulai pada detik 2 sampai 9. Sinkronkan saat portal terbuka. Berikan MP4, WAV per cue dan empat track untuk Audacity.
+
+Untuk menjalankan sendiri dari akar repo, gunakan Node.js 20+, Python 3.10+ dengan NumPy, serta FFmpeg dan FFprobe dengan dukungan libx264 dan AAC.
+
+```sh
+node scripts/vfx-sfx.mjs assets/reference-lab/duel-A.mp4 --out output-v4/duel --style storm
+```
+
+Putar `preview.mp4`, lalu buka `stems/audacity.lof` di Audacity. Gunakan `--audacity` untuk menyimpan sesi AUP3 langsung bila Audacity sudah siap. [Panduan v4](references/vfx-to-sfx.md) mencakup pemasangan, deteksi otomatis, koreksi timing, foley dan pengujian. Render dilakukan lokal tanpa mengambil suara bawaan video.
 
 ## Update lewat Git
 
@@ -10,7 +24,7 @@ Dari checkout repo yang sudah dipakai Antigravity:
 git pull --ff-only origin main
 ```
 
-Perintah itu hanya melakukan fast-forward; jika Git menolak karena perubahan lokal atau riwayat bercabang, simpan perubahanmu dulu. Pastikan folder checkout tersebut masih terdaftar sebagai sumber skill, lalu buka sesi Antigravity baru dan panggil `/game-sfx-design`. Judul di `SKILL.md` harus menunjukkan v3.0.0. [Dokumentasi skill Antigravity](https://antigravity.google/docs/skills/).
+Jika Git menolak karena perubahan lokal atau riwayat bercabang, simpan perubahanmu dulu. Pastikan folder checkout tersebut masih terdaftar sebagai sumber skill, lalu buka sesi Antigravity baru dan panggil `/game-sfx-design`. Periksa versi di `SKILL.md` pada folder yang aktif. [Dokumentasi skill Antigravity](https://antigravity.google/docs/skills/).
 
 ## Coba v3
 

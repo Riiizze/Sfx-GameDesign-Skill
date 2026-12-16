@@ -1,4 +1,21 @@
-# Hasil verifikasi Game SFX Design v3.0.0
+# Hasil verifikasi Game SFX Design
+
+## v4.0.0
+
+Pengujian lokal Windows menggunakan Python 3.12 dengan NumPy, FFmpeg dan FFprobe 9.1, serta Audacity portable 3.7.9. [Panduan uji ulang](references/vfx-to-sfx.md).
+
+| Uji | Hasil |
+|---|---|
+| Klip mata merah, awal hingga sebelum 6,85 detik | 8 cue, 206 frame, kesalahan waktu frame maksimum 0 µs. Mix −5,51 dBTP. |
+| Klip ombak, mulai detik 18, area tengah dan gaya water | 12 cue, 476 frame, kesalahan waktu frame maksimum 0 µs. Mix −5,51 dBTP. |
+| Audacity pada klip mata merah | Modul scripting mengimpor 4 track dan menyimpan AUP3. Data sampel yang tersimpan cocok dengan keempat WAV, masing-masing 329.600 sampel. Modul dimatikan kembali sesudah uji. |
+| Klip duel bawaan | Uji awal melewatkan kilatan berwarna setelah sapuan. Setelah perbaikan, tes otomatis mendeteksi kedua fase terpisah dan menempatkan aksen pada frame 30, di 500 ms. |
+| Uji Python | 7 lulus. Mencakup frame rate variabel, mix identik saat audio sumber diganti, jumlah stem sama dengan mix, validasi plan, foley, pencegahan penimpaan, gerak kecil dan gambar statis. |
+| Regresi Node.js | 33 lulus dan 1 dilewati karena akun Windows tidak bisa membuat symlink pada pengujian Hybrid Forge. |
+
+Hasil di atas mengukur file lokal. Deteksi perubahan gambar dapat keliru pada kamera bergerak, transisi atau UI. Gaya air dipilih secara manual. Timing cue belum diuji di Roblox Studio, perangkat fisik, atau sesi dengar pemain. Video pengguna dan proyek Audacity hasil percobaan disimpan di luar paket skill.
+
+## v3.0.0
 
 Paket implementasi v3.0.0. **Status gate rilis penuh: belum selesai**, karena uji dengar manusia dan HP fisik belum dilakukan. Contoh adapter tidak dianggap lulus hanya karena ada kodenya.
 
